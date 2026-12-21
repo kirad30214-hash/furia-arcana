@@ -1,0 +1,18 @@
+# gerado ou grande demais para o repositório
+app/node_modules/
+app/dist/
+app/backup/
+app/perfil-visita/
+testes/resultados/
+testes/resultados-A1/
+*.zip
+*.exe
+*.blockmap
+# fotos e música original ficam só no PC (o jogo já tem as músicas em app/public/musica)
+prints-*/
+furia arcana musicas/
+# coisas locais
+.claude/
+*.log
+Thumbs.db
+desktop.ini

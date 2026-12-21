@@ -1,0 +1,4 @@
+Fontes usadas no jogo
+- Grenze Gotisch e Grenze, de Omnibus-Type.
+- Licença: SIL Open Font License 1.1 (https://openfontlicense.org). Podem ser distribuídas junto com o jogo.
+- Origem: Google Fonts.

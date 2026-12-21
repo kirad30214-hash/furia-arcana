@@ -1,0 +1,44 @@
+import { iniciar,tecla,pasta } from './simulador.mjs';
+import assert from 'node:assert/strict';
+const {A,J,s,main,tick,E,ir}=await iniciar('Veterano',50,false,{v:1,tempo:60,nv:50,abertura:1,ouro:1e6,
+ quem:{nome:'Veterano'},chefes:{brejo:1,bosque:1,ruinas:1},santuarios:['brejo-0'],montarias:{ativa:'ariete',tem:['ariete']},frag:1e5});
+const { criarItem, criarUnico }=await import(pasta+'itens.js');
+const { custoNivel }=await import(pasta+'forja.js');
+const antes=J.ouro;
+const it=criarItem({nv:30,rar:3,elementos:s.grim.elementos});
+s.mochila.push(it);A.equip.equipar(0);assert.equal(J.equip[it.slot],it);
+const custo=custoNivel?.(it,50);
+assert.ok(A.forja.nivelar(it,55));assert.equal(it.nv,50);
+if(custo)assert.equal(antes-J.ouro,custo);
+assert.ok(J.ouro<antes);const depois=J.ouro;assert.equal(A.forja.nivelar(it,50),false);assert.equal(J.ouro,depois);
+const frag=s.frag;assert.ok(A.forja.temperar(it));assert.ok(s.frag<frag);assert.equal(it.temp,1);
+A.equip.tirar(it.slot);assert.equal(s.mochila[0],it);
+s.mochila.push(criarUnico('coroaRei',10));A.equip.desfazer(1);assert.equal(s.mochila.length,2);
+const ouro=J.ouro;A.equip.desfazer(0);assert.equal(s.mochila.length,1);assert.ok(J.ouro>ouro);
+console.log('Equipar, elevar até o limite, temperar, vender e proteger lendária ok');
+tecla('x');assert.equal(A.mont.on,'ariete');tecla(' ');assert.ok(A.mont.golpe);A.mont.descer();assert.ok(!A.mont.on);
+A.ess.aoVencer('brejo');tecla('z');tick(.05,24);assert.equal(A.ess.on,'brejo');assert.ok(J.furia);
+tecla('z');assert.ok(!A.ess.on&&!J.furia);
+console.log('Montaria, golpe, Fúria e fim da transformação ok');
+tecla('g');assert.ok(A.circ.aberto);tecla('g');assert.ok(!A.circ.aberto);assert.ok(s.ajuda.circulo);
+tecla('c');assert.ok(A.prog.aberto);tecla('c');tecla('i');assert.ok(A.prog.aberto);tecla('i');
+console.log('Abertura e fechamento do Círculo, personagem e inventário ok');
+A.cidade.ir();tick();if(A.cena.atual)A.cena.pular();tick();assert.equal(A.reg.id,'cidade');assert.ok(A.fendas.tem());
+const xp=J.xp,chefes=structuredClone(s.chefes);
+A.fendas.comecar();assert.ok(A.fendas.on&&A.inim.semPremio&&A.cata.vetada);assert.ok(A.arena.ilha&&A.arena.externo,'andar da Fenda na ilha-arena');
+J.inv=999;
+for(let i=0;i<400&&!A.fendas.escolhendo;i++){
+ tick();for(const e of [...A.inim.lista])if(e.arena===A.luta.ar&&!e.dead&&e.spawn<=0)A.inim.ferir(e,1e10,J);
+}
+assert.ok(A.fendas.escolhendo);assert.equal(s.fendas.melhor,1);A.fendas.fim('saiu',true);
+assert.ok(!A.fendas.on&&!A.inim.semPremio&&!A.cata.vetada);assert.ok(!A.arena.ilha,'a ilha some ao sair');assert.equal(A.reg.id,'cidade');
+assert.equal(J.xp,xp);assert.deepEqual(s.chefes,chefes);
+console.log('Viagem à Cidade, andar da Fenda, recompensa, retorno e isolamento da história ok');
+assert.equal(A.cata.tem(),false);s.paz=1;s.rei=1;assert.equal(A.cata.tem(),true);
+ir(A.M.ilhas[0],A.M.ilhas[0].bio.santuario);
+J.mana=0;E.keys.b=true;tick(.05,3);assert.ok(!A.cata.on);E.keys.b=false;tick();
+J.mana=J.maxMana;E.keys.b=true;tick(.05,6);assert.ok(A.cata.on);E.keys.b=false;tick();assert.ok(!A.cata.on);assert.equal(A.cata.cd(),0);
+E.keys.b=true;tick(.05,56);assert.ok(A.cata.cd()>179);E.keys.b=false;tick();
+main.pausar(true);assert.ok(JSON.parse(localStorage.getItem('furia-arcana-aventura')).cataT>178);
+console.log('Cataclisma exige título e mana, interrupção, disparo e recarga gravada ok');
+process.exit(0);

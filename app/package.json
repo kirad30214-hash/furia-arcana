@@ -1,0 +1,70 @@
+{
+  "name": "furia-arcana",
+  "productName": "Fúria Arcana",
+  "version": "9.29.0",
+  "description": "Fúria Arcana — jogo de magia cooperativo",
+  "author": "Fúria Arcana",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "servidor": "node -e \"require('./server').start(+process.env.PORT||8080).then(i=>console.log('Servidor em', i.urls.concat('http://localhost:'+i.port).join('  ')))\""
+  },
+  "build": {
+    "appId": "com.furiaarcana.jogo",
+    "productName": "Fúria Arcana",
+    "artifactName": "Furia-Arcana-${version}-instalador.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "public/**",
+      "build/icon.png",
+      "build/icon.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fúria Arcana",
+      "language": "1046",
+      "perMachine": true,
+      "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "Furia-Arcana-${version}-portatil.${ext}"
+    },
+    "compression": "maximum",
+    "electronLanguages": [
+      "pt-BR",
+      "en-US"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

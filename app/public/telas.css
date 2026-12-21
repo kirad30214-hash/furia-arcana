@@ -1,0 +1,184 @@
+/* Fúria Arcana — telas do Ritual, do multijogador, do Santuário e do Grimório em gravura (9.9.24).
+   Regras em GUIA-VISUAL.md. Esta folha vem depois de todas as outras e troca o visual antigo.
+   Duas variantes: papel (padrão) e tinta (classe "tinta"), para telas cheias de ícones coloridos.
+   --talha (borda entalhada) é calculada em telas.js. */
+:root{--papel2:#d8c9ab;--texto2:#54436a;--osso2:#c9bda9;--risco:repeating-linear-gradient(-58deg,var(--tinta) 0 7px,rgba(18,10,30,.72) 7px 10px)}
+
+/* ---------- fundo e página ---------- */
+html body .scr.center{background:var(--risco)}
+html body .scr.center.veil,html body #lvl.prism{background:repeating-linear-gradient(-58deg,rgba(18,10,30,.93) 0 7px,rgba(18,10,30,.66) 7px 10px)}
+html body .sheet,html body .scr.center .sheet{zoom:var(--gvz,1);--ivory:var(--noite);--muted:var(--texto2);--gild:var(--noite);--gild2:var(--noite);--line:var(--noite);--arc:#5a2fa0;
+  isolation:isolate;color:var(--noite);background:var(--osso)!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:var(--talha);padding:clamp(24px,3.6vh,40px) clamp(26px,3vw,46px)}
+html body .sheet::before,html body .sheet::after{display:none}
+html body .sheet.tinta,html body .scr.center .sheet.tinta{--ivory:var(--osso);--muted:var(--osso2);--gild:var(--osso);--gild2:var(--osso);--line:var(--roxo);--arc:#c9a8ff;color:var(--osso)}
+html body .sheet.tinta::before{display:block;content:'';position:absolute;inset:4px;width:auto;height:auto;border:0;z-index:-1;background:var(--tinta);clip-path:var(--talha)}
+html body .scr.center>.wrap{zoom:var(--gvz,1);--ivory:var(--osso);--muted:var(--osso2);--gild:var(--osso);--gild2:var(--osso);color:var(--osso)}
+
+/* ---------- letras ---------- */
+html body .scr h2,html body #cityBoard h2,html body #hostPause h2,html body #lvl.relic h2,html body #lvl.prism h2{background:none;-webkit-text-fill-color:currentColor;color:inherit;filter:none;font:800 clamp(36px,5.4vh,54px)/1 var(--f-display);margin:2px 0 8px}
+html body .eyebrow{display:block;font:600 17px/1.2 var(--f-ui);letter-spacing:0;text-transform:none;color:var(--muted)}
+html body .eyebrow::before,html body .eyebrow::after{display:none}
+html body .sheet .lead,html body .hint,html body .foot{font-size:17px;color:var(--muted)}
+html body .scr strong,html body .scr b{text-shadow:none}
+html body .essence{color:var(--arc)}
+html body kbd,html body .card kbd{font:700 15px/1.3 var(--f-ui);color:var(--osso);background:var(--noite);border:0;border-radius:0;padding:1px 7px}
+html body .tinta kbd,html body .card kbd{color:var(--noite);background:var(--osso)}
+html body .keys{font-size:16px;color:var(--muted)}
+html body h3.sub,html body #codexBody h3,html body .build h3,html body .set h3{color:inherit;font-size:26px}
+
+/* ---------- botões ---------- */
+html body .btn,html body .ghost,html body .perm button,html body #shop .perm button{font:700 20px/1.1 var(--f-display)!important;letter-spacing:0;color:var(--osso)!important;background:var(--noite)!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:var(--talhaB);padding:12px 22px;filter:none;transform:none;transition:none}
+html body .btn{font-size:24px!important;padding:13px 30px}
+html body .btn small{font:600 15px/1.2 var(--f-ui);letter-spacing:0}
+html body .btn.small{font-size:19px!important;padding:9px 18px}
+html body .btn:hover,html body .ghost:hover,html body .perm button:hover{filter:none;transform:none;background:var(--roxo2)!important}
+html body .tinta .btn,html body .tinta .ghost,html body .tinta .perm button,html body .scr.center>.wrap .ghost,html body #shop .tinta .perm button{color:var(--noite)!important;background:var(--osso)!important}
+html body .tinta .btn:hover,html body .tinta .ghost:hover,html body .tinta .perm button:hover,html body .scr.center>.wrap .ghost:hover{background:#fff6e4!important}
+html body .btn:disabled,html body .ghost:disabled,html body .perm button:disabled,html body #shop .perm button:disabled{filter:none;opacity:.5;cursor:default}
+html body #vicYes.on,html body #vicNo.on{background:var(--verm)!important;color:#fff6e4!important}
+/* a borda é cortada, então o foco fica para dentro */
+html body .scr:not(#menu) button:focus-visible,html body #cityBoard button:focus-visible,html body #magePanel button:focus-visible{outline:3px solid var(--bronze)!important;outline-offset:-5px}
+html body .scr:not(#menu) input:focus-visible,html body .scr:not(#menu) select:focus-visible,html body .scr:not(#menu) summary:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+
+/* opções: só o texto; a escolhida ganha a faixa vermelha */
+html body .seg,html body #modeSelect .seg{border:0!important;border-radius:0;overflow:visible;gap:4px;flex-wrap:wrap}
+html body .seg button,html body #modeSelect .seg button,html body .gtabs button,html body .sanctuaryTabs button{font:700 20px/1.1 var(--f-display)!important;letter-spacing:0;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:9px 18px;min-height:0;cursor:pointer}
+html body .seg button:hover,html body .gtabs button:hover,html body .sanctuaryTabs button:hover{background:rgba(105,64,156,.28)!important;clip-path:var(--talhaB)}
+html body .seg button.on,html body #modeSelect .seg button.on,html body #modeSelect .seg button[aria-checked="true"],html body .gtabs button.on,html body .sanctuaryTabs button.on,html body .sanctuaryTabs button[aria-selected="true"]{color:#fff6e4!important;background:var(--verm)!important;clip-path:var(--talhaB)}
+
+/* ---------- campos ---------- */
+html body .field label,html body .invite .lbl{font:600 17px/1.2 var(--f-ui);letter-spacing:0;text-transform:none;color:inherit}
+html body .field input,html body .sel,html body .invite input{font:600 19px/1.2 var(--f-ui);color:var(--osso);background:var(--noite);border:0;border-radius:0;padding:10px 12px}
+html body .field input::placeholder{color:var(--osso2);opacity:.75}
+html body .sel option{background:var(--noite);color:var(--osso)}
+html body input[type=range]{accent-color:var(--noite)}
+html body .set label{font-size:20px}html body .set label small{font-size:16px;color:var(--muted)}
+html body .set>.seg,html body .set>.ghost,html body .set>input,html body .set>select{justify-self:end}
+html body .how,html body .how summary{font-size:17px}
+html body .invite{border:0;border-block:3px solid currentColor;background:none;padding:12px 0}
+
+/* ---------- escolha do ritual ---------- */
+html body .menuModes{border-top:4px solid currentColor;color:inherit;padding-top:10px}
+html body .menuModes .modeEyebrow{font:700 24px/1.1 var(--f-display);letter-spacing:0;text-transform:lowercase;color:inherit}html body .menuModes .modeEyebrow::first-letter{text-transform:uppercase}
+html body .menuModes small{font-size:17px;color:var(--muted)}
+html body #modeSelect #mExp,html body #modeSelect #mInf{min-height:96px;font-size:30px!important}
+html body #modeSelect #dN,html body #modeSelect #dP{min-height:52px;font-size:22px!important}
+html body #prep .prepTile,html body #prep .prepOpt,html body #cityTravel button{border:0;border-radius:0;box-shadow:none!important;color:var(--osso);background:var(--noite);clip-path:var(--talhaB)}
+html body #prep .prepTile:hover,html body #prep .prepOpt:hover,html body #cityTravel button:hover{background:var(--roxo2)}
+html body #prep .prepTile.open,html body #prep .prepOpt.on{background:var(--verm);color:#fff6e4}
+html body #prep i,html body #prep em,html body #prep span,html body #cityTravel span{font:600 16px/1.3 var(--f-ui);letter-spacing:0;text-transform:none;color:inherit}
+html body #prep b,html body #cityTravel b{font-size:20px;color:inherit}
+
+/* ---------- cartas e mercadorias: a borda mostra a raridade ---------- */
+html body .card,html body .ware,html body .mcard,html body .gcard,html body .grel,html body .gmon,html body .gtile{--rar:var(--osso);isolation:isolate;color:var(--osso);background:var(--rar)!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:var(--talhaC);transition:none;outline:none}
+html body .card::before,html body .ware::before,html body .mcard::before,html body .gcard::before,html body .grel::before,html body .gmon::before,html body .gtile::before{content:''!important;display:block;position:absolute;inset:4px;z-index:-1;opacity:1!important;mix-blend-mode:normal!important;background:var(--noite)!important;border-radius:0!important;clip-path:var(--talhaC);animation:none!important}
+html body .card::after,html body .ware::after{display:none!important}
+html body .card{padding:20px 20px 22px;width:clamp(220px,21vw,268px)}
+html body .card:hover,html body .card:focus-visible,html body .ware:hover:not(:disabled),html body .ware:focus-visible,html body .mcard:hover,html body .gtile:hover{transform:translateY(-8px)}
+html body .card:hover::before,html body .card:focus-visible::before,html body .ware:hover:not(:disabled)::before,html body .ware:focus-visible::before,html body .gtile:hover::before,html body .gcard:hover::before,html body .grel:hover::before,html body .gmon:hover::before,html body .mcard:hover::before{inset:8px;background:var(--roxo2)!important}
+html body .card.r-silver{--rar:#c9d3e0}html body .card.r-gold,html body .card.r-raro{--rar:#ffd36b}html body .card.r-lendario{--rar:#ff9a3c}
+html body .card.r-prisma,html body .ware.prism{background:linear-gradient(150deg,#ff7b30 0 17%,#ffe066 17% 33%,#7dffb0 33% 50%,#71e4ff 50% 67%,#a98bff 67% 83%,#ff6bd5 83%)!important}
+html body .card.r-prisma.deal{animation:deal .55s cubic-bezier(.2,.8,.2,1) both}
+html body .card .num{display:none}
+html body .card .tag{position:static;order:-1;align-self:flex-end;font:700 16px/1.2 var(--f-ui);letter-spacing:0;text-transform:none;color:var(--rar)}
+html body .card.r-prisma .tag{background:none;-webkit-text-fill-color:currentColor;color:#ffb3ef}
+html body .card .el{font:600 16px/1.2 var(--f-ui);letter-spacing:0;text-transform:none}
+html body .card strong,html body .card.r-gold strong,html body .card.r-prisma strong{font-size:27px;color:var(--osso);text-shadow:none}
+html body .card .d{font-size:17px;color:var(--osso2)}html body .card .pv{font-size:16px;color:#cfe9c0}html body .card .rk{font-size:16px;letter-spacing:0;color:var(--osso)}
+html body .card kbd{top:17px;left:18px;opacity:1}
+html body .ware{padding:18px 16px 16px}html body .ware .d,html body .ware .own,html body .ropt .vc{font-size:16px;letter-spacing:0;color:var(--osso2)}html body .ware strong{font-size:22px}html body .ware .pr{font-size:17px;color:#ffd36b}
+html body .ware .own{top:12px;right:14px}html body .ropt .risk{color:#ff9a8c}
+html body .ropt.on{background:var(--verm)!important}html body .ropt.on::before{inset:7px}
+html body .ware:disabled{opacity:.5}
+html body .gold{color:#ffd36b}html body .gold::before{border-radius:0;width:15px;height:15px;transform:rotate(45deg) scale(.8);background:var(--bronze);box-shadow:none}
+html body .teamw{border:0;border-radius:0;border-block:3px solid var(--roxo);background:none;padding:14px 0}html body .teamw strong{font-size:22px;color:inherit}
+html body .tbar,html body .tbar i{border-radius:0;height:10px}html body .tbar{background:var(--roxo2)}html body .tbar i{background:var(--bronze)}
+html body .teamw .foot,html body .mbar .foot{font-size:16px}
+
+/* ---------- escolha do mago ---------- */
+html body .mcard{--rar:var(--roxo);padding:16px 10px 14px}html body #mageDeck.mg705 .mcard{width:162px}
+html body .mcard.active{--rar:var(--verm)}html body .mcard.active::before{inset:7px}
+html body .mcard b{font-size:24px}html body .mcard small{font:600 16px/1.15 var(--f-ui);letter-spacing:0!important;text-transform:none;color:var(--osso2)}
+html body .mcard .mtag{display:none}
+html body .mcard .minfo{right:10px;top:10px;width:30px;height:30px;border:0;border-radius:0;background:var(--osso);color:var(--noite);font:800 20px/1 var(--f-ui);transform:none;clip-path:var(--talhaB)}html body .mcard .minfo:hover{background:#fff6e4;color:var(--noite);transform:none}
+html body #magePanel{zoom:var(--gvz,1);background:var(--osso);color:var(--noite);border:0;box-shadow:none;border-left:8px solid var(--noite);scrollbar-color:var(--noite) transparent}
+html body #magePanel .mp-close{width:auto;height:auto;border-radius:0;background:var(--noite);color:var(--osso);font:700 18px/1.1 var(--f-display);padding:9px 16px;clip-path:var(--talhaB)}
+html body #magePanel canvas{border:0;border-radius:0;background:none}html body #magePanel h3{color:inherit;font-weight:800}
+html body #magePanel .mp-t{font-size:18px;letter-spacing:0;text-transform:none;color:var(--texto2)}html body #magePanel p{font-size:17px}
+html body #magePanel .mp-pass,html body .gpass{background:none;border-left:5px solid var(--noite);padding:2px 12px}
+html body #magePanel .mp-sk canvas{border-radius:0}html body #magePanel .mp-sk b{font-size:18px}html body #magePanel .mp-sk b small{font-size:15px;color:var(--texto2)}html body #magePanel .mp-sk span{font-size:16px}
+html body #magePanel .mp-go{border-radius:0;background:var(--noite);color:var(--osso);font:700 22px/1.1 var(--f-display);clip-path:var(--talhaB)}
+
+/* ---------- Santuário ---------- */
+html body .sanctuaryLayout{gap:34px}
+html body #shop .sheet{width:min(1180px,100%);max-width:none}@media(min-width:901px){html body #shop .sanctuaryLayout{grid-template-columns:200px minmax(0,1fr);margin-top:12px}}
+html body .sanctuaryHero,html body .sanctuaryInv{border:0;border-radius:0;background:none;padding:0;box-shadow:none}
+html body #sanHero{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body .sanctuaryHero h3{font:700 30px/1.1 var(--f-display);color:inherit}html body .sanctuaryHero p{font-size:17px;color:var(--muted)}
+html body .sanctuaryTabs{border-bottom:4px solid var(--osso);padding-bottom:8px;margin-bottom:12px}
+html body .mast .mrow{border:0;border-radius:0;background:none;border-bottom:3px solid var(--roxo2);padding:12px 0}
+html body .mast .mrow.cur{box-shadow:inset 6px 0 var(--verm);padding-left:16px}
+html body .mast .mrow canvas{border-radius:0;background:none}
+html body .mast .minf b{font-size:20px}html body .mast .minf b small,html body .mast .mlv,html body .mrew b{color:var(--osso)}html body .mast .minf small,html body .mrew,html body .mrew b{font-size:16px!important}
+html body .mast .mbar,html body .mast .mbar i{border-radius:0;height:10px}html body .mast .mbar{background:var(--roxo2);display:block}html body .mast .mbar i{background:var(--mc)}
+html body .mh{color:inherit;font-size:24px}
+
+/* ---------- Grimório ---------- */
+html body .gtile{--rar:var(--roxo);position:relative;padding:22px 14px}html body .gtile b{color:var(--osso);font-size:26px}html body .gtile small{font-size:16px;color:var(--osso2)}html body .gtile .gart svg{filter:none}
+html body .gnav{border-bottom:4px solid var(--osso);padding-bottom:12px}html body #codexBody h3 small{font-size:17px;color:var(--muted)}
+html body .shelf{border-bottom:12px solid var(--bronze);background:none;perspective:none}
+html body .gbook{border-radius:0;background:var(--bc);box-shadow:inset 9px 0 var(--bd);clip-path:var(--talhaB);transition:none;width:66px;height:180px}
+html body .gbook::before{background:var(--tinta);box-shadow:0 116px 0 var(--tinta)}html body .gbook .gtitle{font-size:24px;letter-spacing:0;text-shadow:none;color:var(--tinta)}
+html body .gbook:hover{transform:translateY(-6px)}html body .gbook.open{transform:translateY(-14px);box-shadow:inset 9px 0 var(--bd)}
+html body .gpage{border-radius:0;box-shadow:none;background:var(--osso);color:var(--noite);clip-path:var(--talha,none);padding:22px 26px}
+html body .gpage .hint,html body .gpage h4 small,html body .gskill b small{color:var(--texto2)}html body .gpage h4{color:inherit;font-size:30px}html body .gpage h4 small,html body .gskill b small{font-size:16px}
+html body .gpage p,html body .gpage .hint{font-size:17px}html body .gskill b{font-size:18px}html body .gskill span{font-size:16px}
+html body .gmage canvas,html body .gskill canvas{border:0;border-radius:0;background:none}
+html body .cage,html body .chest{border:0;border-radius:0;background:none;box-shadow:none;padding:6px 0;animation:none}html body .cage .cbars{display:none}
+html body .gsub{color:inherit;font-size:26px}
+html body .gmon,html body .grel,html body .gcard{position:relative;padding:12px 8px}html body .gmon{--rar:var(--roxo)}html body .gmon.unseen{--rar:var(--roxo2)}html body .grel{--rar:var(--rc)}html body .gcard{--rar:var(--cc)}
+html body .gmon::before{background:#4a3170!important}html body .grel canvas{filter:none}
+html body .gmon span,html body .grel span,html body .gcard span{font-size:16px}html body .gmon.unseen span{color:var(--osso2)}
+html body .ggrid.deck{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));margin:0}html body .ggrid{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}
+html body .gcombo{border:0;border-radius:0;border-left:7px solid var(--cc);background:none;padding:4px 0 8px 14px;opacity:1;font-size:17px}html body .gcombo b{font-size:21px}html body .gcombo small{font-size:16px}
+html body .galch{gap:22px 26px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+html body .kit{background:none;border:0;border-top:3px solid var(--roxo);padding:12px 0}html body .kits{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px}
+html body .kit h4 small,html body .kit p,html body .kit li,html body #codexBody li span,html body dl.rec{font-size:16px;letter-spacing:0}html body .kit h4{font-size:26px}
+html body .kit li{border-left-width:4px}html body .kit li kbd{align-self:flex-start}
+
+/* ---------- pausa, fim e sala ---------- */
+html body .stats{background:none;border:0;border-block:4px solid currentColor;gap:0}html body .stats div{background:none;padding:12px 14px}
+html body .stats span{font-size:16px;letter-spacing:0;text-transform:none}html body .stats b{font-size:34px}
+html body .big{color:var(--verm);font-weight:800}
+html body .board table,html body .board td small{font-size:16px}html body .board th{font:700 16px/1.2 var(--f-ui);letter-spacing:0;text-transform:none;color:inherit;border-bottom:3px solid currentColor}html body .board td{color:inherit;border-bottom:1px solid var(--papel2)}html body .board td small{color:var(--texto2)}
+html body #buildDetails{border:0;border-block:3px solid currentColor;border-radius:0;padding:12px 0}html body #buildDetails summary{font-size:19px;color:inherit}html body #buildDetails .build li{font-size:16px}
+html body #pausePower{font-size:17px;color:inherit}html body #pause .sheet .row .btn{font-size:24px!important}html body #pause .sheet .row .ghost{font-size:20px!important}html body #pause .sheet{width:min(660px,100%)}
+html body .rooms li,html body .plist li{background:none;border:0;border-bottom:3px solid var(--papel2);padding:10px 0}html body .rinfo span,html body .plist span,html body .plist em{font-size:16px;letter-spacing:0;color:var(--muted)}html body .plist i{border-radius:0;transform:rotate(45deg)}
+html body .code{color:inherit;letter-spacing:.06em}
+html body #hostPause{background:var(--risco)}html body #hostPause .hostPauseCard{border:0;box-shadow:none;background:var(--osso);color:var(--noite);clip-path:var(--talhaC)}html body #hostPause p{color:var(--texto2)}
+
+/* ---------- quadro de missões e aviso ---------- */
+html body #cityBoard{background:var(--risco)}
+html body .cbm{border:0;border-radius:0;border-bottom:3px solid var(--papel2);background:none;box-shadow:none;padding:12px 0}html body .cbm.ok{box-shadow:inset 6px 0 #2f7d4f;padding-left:16px}html body .cbt b{color:inherit;font-size:20px}html body .cbt span,html body .cbf small{font-size:16px}
+html body .cbbar,html body .cbbar i{border-radius:0;height:10px}html body .cbbar{background:var(--papel2)}html body .cbbar i{background:#2f7d4f}html body .cbr{color:#5a2fa0}
+html body #toast{z-index:95;zoom:var(--gvz,1);top:auto;border:0;border-radius:0;box-shadow:none;background:var(--tinta);color:var(--osso);font:700 18px/1.3 var(--f-ui);padding:13px 26px;clip-path:var(--talhaB)}
+html body .scr:not(#menu),html body .scr:not(#menu) *{scrollbar-color:var(--bronze) transparent}
+@media (max-width:760px){html body .kits{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html body .card:hover,html body .ware:hover:not(:disabled),html body .mcard:hover,html body .gtile:hover,html body .gbook:hover,html body .gbook.open{transform:none}html body .card.deal,html body .gpage.pop,html body .ware.bump{animation:none}}
+
+/* ---------- acertos de borda ---------- */
+html body .card::before,html body .ware::before{inset:4px!important}html body .card:hover::before,html body .card:focus-visible::before,html body .ware:hover:not(:disabled)::before,html body .ware:focus-visible::before{inset:8px!important}
+html body .ropt,html body .ropt::before{clip-path:var(--talhaR)!important}html body .ropt{padding:20px 26px}html body .ropt.on::before{inset:7px!important}
+html body .gbook{clip-path:var(--talhaL)}html body .gbook{justify-content:flex-start;gap:12px;padding-top:34px}
+html body #modeSelect #mChaos,html body #magePanel .mp-go{clip-path:var(--talhaW)}
+html body .sel{height:auto;line-height:1.35;max-width:300px}
+html body .sheet .lead{max-width:none}html body .sheet .lead+.row{margin-top:18px}
+html body #toast{isolation:isolate;background:var(--osso);padding:15px 30px}html body #toast::before{content:'';position:absolute;inset:3px;z-index:-1;background:var(--tinta);clip-path:var(--talhaB)}
+
+/* ---------- botões e quadro de poder durante a luta ---------- */
+html body #action64{z-index:4}html body #action64 button{border:0;border-radius:0;background:var(--osso);color:var(--noite);font:700 20px/1.1 var(--f-display);padding:11px 20px;clip-path:var(--talhaB)}html body #action64 button:hover{background:#fff6e4}
+html body #action64 small{font:600 16px/1.2 var(--f-ui);color:var(--osso);background:var(--tinta);border-radius:0;padding:8px 12px}
+html body #powerHud{border:0;border-radius:0;box-shadow:none;background:rgba(18,10,30,.94);clip-path:var(--talhaB);padding:8px 12px;color:var(--osso)}html body #powerHud:has(#powerDetails:not([hidden])){clip-path:none}
+html body #powerHud .powerButton{font:700 16px/1.2 var(--f-ui);letter-spacing:0;color:var(--osso)}html body #powerHud .powerMore,html body #powerHud .powerDetails,html body #powerHud .powerHint{font-size:15px;color:var(--osso2)}html body #powerHud .powerDetails{border-top:3px solid var(--roxo)}html body #powerHud .powerDetails strong{color:var(--osso)}
+html body .gbook::before{box-shadow:0 130px 0 var(--tinta)}html body .gbook .gtitle{font-size:22px}
+html body #modeSelect #mExp::before,html body #modeSelect #mInf::before,html body #modeSelect #dN::before,html body #modeSelect #dP::before{content:''!important}

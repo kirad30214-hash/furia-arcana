@@ -1,0 +1,36 @@
+FÚRIA ARCANA — VERSÃO DE PC (.exe)
+==================================
+
+ARQUIVOS PARA OS JOGADORES (pasta dist)
+- Furia-Arcana-9.0.0-instalador.exe  -> instala, cria atalho na área de trabalho e no Iniciar.
+- Furia-Arcana-9.0.0-portatil.exe    -> roda direto, sem instalar (bom para pendrive ou para testar).
+
+O QUE A VERSÃO DE PC FAZ A MAIS
+- Multiplayer sem instalar nada: o servidor do jogo já vem dentro do app. Quem abre o jogo
+  já é o servidor. Os amigos na mesma rede entram pelo convite, pelo app ou pelo navegador (até no celular).
+- Para entrar no PC de um amigo: Jogar com amigos -> "Entrar no jogo de um amigo" -> cole o convite.
+- Saves em arquivo: %APPDATA%\Fúria Arcana\saves.json (com cópia .bak). Não somem ao limpar o navegador,
+  e o seu progresso vai junto quando você entra no jogo de um amigo.
+- Quem hospeda pode minimizar ou trocar de janela sem travar a partida dos outros.
+- Janela lembra tamanho e posição. F11 ou Alt+Enter = tela cheia. Ctrl + / Ctrl - / Ctrl 0 = tamanho da interface.
+  Ctrl+R = recarregar. Se o jogo travar, ele reabre sozinho.
+
+BOM SABER
+- O INSTALADOR já libera o jogo no Firewall do Windows (só a porta 47820-47824 do jogo), por isso
+  ele pede permissão de administrador. Ao desinstalar, a regra é removida.
+- No PORTÁTIL, na primeira vez o Windows pergunta se o app pode usar a rede. Marque as redes e permita,
+  senão os amigos não conseguem entrar.
+- Como o .exe não tem assinatura digital, o Windows pode mostrar "O Windows protegeu o computador".
+  Clique em "Mais informações" -> "Executar assim mesmo". Para sumir com o aviso é preciso comprar
+  um certificado de assinatura de código.
+- A porta do jogo é 47820 (se estiver ocupada, usa 47821, 47822...).
+- Jogar pela internet (fora da rede de casa): use Radmin VPN ou Hamachi. O app mostra esses endereços
+  também. Ou continue usando a versão online (COLOCAR-ONLINE.txt da pasta original).
+
+PARA ATUALIZAR O JOGO
+1. Troque public\index.html pelo HTML novo.
+2. Aumente "version" no package.json (ex.: 9.1.0).
+3. Rode:  npm run dist
+   Os .exe novos aparecem na pasta dist.
+
+TESTAR SEM GERAR O .EXE:  npm start
