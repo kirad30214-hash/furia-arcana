@@ -26,7 +26,7 @@ export function criarJogador(save) {
     ouro: save.ouro || 0,
   };
   J.recalcular = () => {
-    const ceu = J.cs = {}; if (window.FA_CEU && (!save.quem || (save.chefes && save.chefes.brejo))) for (const q of window.FA_CEU.LISTA) ceu[q.id] = window.FA_CEU.acesa(q.id); // constelações acesas (ceu.js). Um personagem novo só as sente depois do primeiro chefe, quando a cidade acorda
+    const ceu = J.cs = {}; if (window.FA_CEU && (!save.quem || (save.chefes && save.chefes.brejo))) for (const q of window.FA_CEU.LISTA) ceu[q.id] = window.FA_CEU.acesa(q.id) ? window.FA_CEU.nivel(q.id) : 0; // constelações acesas (ceu.js). Um personagem novo só as sente depois do primeiro chefe, quando a cidade acorda
     const n = J.nv, a = J.attr; const hpOld = J.maxHp, hpK = J.hp / J.maxHp, mnK = J.mana / J.maxMana;
     J.maxHp = Math.round((110 + 14 * (n - 1) + 1.2 * (n - 1) * (n - 1)) * (1 + ATRIBUTOS.vida.k * a.vida));
     J.maxMana = Math.round((100 + 4 * (n - 1)) * (1 + ATRIBUTOS.mana.k * a.mana));
@@ -38,7 +38,7 @@ export function criarJogador(save) {
     J.vel = 232;
     // relíquias equipadas
     const b = somar(J.equip); J.equipB = b;
-    J.maxHp += Math.round(b.vida); if (ceu.fenix) J.maxHp = Math.round(J.maxHp * .8); J.maxMana += Math.round(b.mana); J.poder *= 1 + b.poder; J.cdMul /= 1 + b.conj; J.crit += b.crit;
+    J.maxHp += Math.round(b.vida); if (ceu.fenix) J.maxHp = Math.round(J.maxHp * window.FA_CEU.v('fenix', 'corta', ceu.fenix)); J.maxMana += Math.round(b.mana); J.poder *= 1 + b.poder; J.cdMul /= 1 + b.conj; J.crit += b.crit;
     J.manaRegen *= 1 + b.regen; J.vel *= 1 + b.vel; J.ouroMul += b.ouro; J.arm = b.arm; J.elDano = b.el; J.semLama = !!b.flags.semLama; J.vampiro = !!b.flags.vampiro; J.darumi = !!b.flags.darumi; J.anelMais = !!b.flags.anelMais; J.rasgo = !!b.flags.rasgo; J.asa = !!b.flags.asa; J.ecoMana = !!b.flags.ecoMana; J.ventoPes = !!b.flags.ventoPes; J.brasas = !!b.flags.brasas; J.tremor = !!b.flags.tremor; J.peleDePedra = !!b.flags.peleDePedra; J.fonte = !!b.flags.fonte; J.fenix = !!b.flags.fenix; J.halo = !!b.flags.halo; J.almas = !!b.flags.almas; J.sombras = !!b.flags.sombras; J.guarda = !!b.flags.guarda; J.copista = !!b.flags.copista; J.selo = !!b.flags.selo; J.novelo = !!b.flags.novelo; J.mordida = !!b.flags.mordida; J.sobremesa = !!b.flags.sobremesa; J.fome = !!b.flags.fome;
     if (J.bencao) J.bencao(J); // bênçãos das Fendas
     if (hpOld <= 1) { J.hp = J.maxHp; J.mana = J.maxMana; }
@@ -54,7 +54,7 @@ export function atualizarJogador(J, dt, A) {
   J.inv = Math.max(0, J.inv - dt); J.semDano += dt; J.esq = Math.max(0, J.esq - dt); J.preso = Math.max(0, (J.preso || 0) - dt); J.emboscada = Math.max(0, (J.emboscada || 0) - dt); J.guardaT = Math.max(0, (J.guardaT || 0) - dt);
   // Constelação da Torre: parado por um segundo, um escudo que segura o próximo golpe
   J.csFenixT = Math.max(0, (J.csFenixT || 0) - dt); J.csTorreT = Math.max(0, (J.csTorreT || 0) - dt);
-  if (J.cs.torre) { const anda = J.px == null ? 0 : dist(J.x, J.y, J.px, J.py); J.csPar = anda < 30 * dt ? (J.csPar || 0) + dt : 0; if (!J.csEsc && J.csTorreT <= 0 && J.csPar > 1) { J.csEsc = true; E.sfx('crystal', 0); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; E.spark(J.x + Math.cos(a) * 34, J.y + Math.sin(a) * 28, -Math.cos(a) * 30, -Math.sin(a) * 26, .5, 3, '#ffd970', .95); } } } else J.csEsc = false;
+  if (J.cs.torre) { const anda = J.px == null ? 0 : dist(J.x, J.y, J.px, J.py); J.csPar = anda < 30 * dt ? (J.csPar || 0) + dt : 0; if (!J.csEsc && J.csTorreT <= 0 && J.csPar > window.FA_CEU.v('torre', 'parado', J.cs.torre)) { J.csEsc = true; E.sfx('crystal', 0); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; E.spark(J.x + Math.cos(a) * 34, J.y + Math.sin(a) * 28, -Math.cos(a) * 30, -Math.sin(a) * 26, .5, 3, '#ffd970', .95); } } } else J.csEsc = false;
   if (J.csEsc && Math.random() < dt * 16) { const a = Math.random() * TAU; E.spark(J.x + Math.cos(a) * 30, J.y + Math.sin(a) * 25, 0, -24, .6, 2.8, '#ffd970', .95); }
   J.px = J.x; J.py = J.y;
   // regeneração: rápida fora de combate, lenta em combate

@@ -22,11 +22,18 @@ Escrito em 20/12/2026. Situações: **Feito** (já está no jogo), **Proposta** 
 ## Depois do plano (pedidos de 21/12/2026)
 Você aprovou os quatro pendentes: reações dos elementos novos e elementos mais cedo (9.23), arena em todas as lutas (9.24), acabamento (9.25).
 
+## 1r. Feito na 9.31.0 (Santuário das Estrelas)
+| Pedido | O que mudou |
+|---|---|
+| O Santuário do menu: o desenho | Tela inteira em gravura: céu da noite, a Via das Almas, lua, montes e pinheiros, e o seu mago (o desenho da abertura da Aventura, nas cores dele) num altar de pedra, com a mão erguida e uma esfera de magia na mão, sem cajado. As seis constelações são figuras de estrelas ligadas (Fênix pássaro, Espelho, Errante caminho, Maré onda, Lobo cabeça de lobo, Torre). Clique no nome ou na figura; a placa à direita mostra o efeito, a próxima estrela e dois botões. Maestria abre numa folha por cima. A mesma tela aparece na cidade da Aventura. |
+| Simples e com vontade de farmar (a primeira versão, com feitos, ficou complexa demais) | Cada constelação tem 3 estrelas, acesas só com **essência**: 300, 900 e 2.000. Mais estrelas, efeito mais forte. Duas ligadas por vez, troca grátis. O botão do menu avisa "uma estrela pronta" e o nome da constelação ganha uma estrelinha quando dá para comprar. Na Aventura a essência é **rara de propósito**: 60 na primeira vitória de cada chefe (era 200), +5 por chefe repetido, +1 por mini-chefe e 40 na primeira prova da Galeria (era 150). O Ritual continua dando o de sempre. Quem já tinha constelações ligadas fica com a 1ª estrela delas. |
+| Os números | Mais fortes que antes (você pediu poucas essências e um Santuário mais apelão). Fênix: volta com 60/80/100% da vida em 3/2/1,5 min, corta 15/8/0% da vida máxima. Espelho: a cada 8/6/4 magias. Errante: 60/80/100% da força, a cada 3/2,5/2 s. Maré: mana 99/85/70% na Aventura, +50/75/100% no Ritual. Lobo: recarga 50/80/110% mais rápida. Torre: parado 0,8/0,5/0,3 s, volta em 10/7/5 s. Tudo em ceu.js (CUSTO e NIVEL); a essência da Aventura em main.js (ESSENCIA). |
+
 ## 1q. Feito na 9.30.0 (Bestiário da Aventura)
 | Pedido | O que mudou |
 |---|---|
 | Um bestiário na Aventura, como o Grimório do modo infinito, com a arte do jogo | Tecla **L** (o B já é o Cataclisma) e uma estante na praça da Cidade Arcana, à direita da fonte. Quatro abas: **Criaturas** (as 10 ilhas, cada uma com os seus bichos, o mini-chefe e o chefe), **Montarias**, **Relíquias únicas** e **Magias secretas**. Os desenhos são os do próprio jogo e se mexem; o que você ainda não viu aparece como silhueta, com uma dica de onde achar. Cada ficha diz como o bicho luta, vida, dano e rapidez em marcas, e quantos você já derrotou. Saves antigos: quem já lutou numa ilha vê os bichos dela, e os chefes vencidos contam. Código em `bestiario.js`; a estante em `obj-praca.js`. |
-| Santuário do menu | Em andamento: estrelas acesas por feitos e uma cena em gravura. |
+| Santuário do menu | Refeito na 9.31.0 (abaixo). |
 
 ## 1p. Feito na 9.29.2 (Correções)
 | Problema | O que mudou |

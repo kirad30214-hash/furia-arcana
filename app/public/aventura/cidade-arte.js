@@ -79,6 +79,6 @@ const chao = (c, x, y, rx, ry) => { c.fillStyle = 'rgba(8,4,18,.4)'; c.beginPath
 export function ceuNoChao(c, x, y, Tm) {
   c.save(); c.translate(x, y); c.beginPath(); c.ellipse(0, 0, 136, 102, 0, 0, TAU); c.fillStyle = BRONZE; c.fill(); c.strokeStyle = ESC; c.lineWidth = 4; c.stroke(); c.beginPath(); c.ellipse(0, 0, 122, 90, 0, 0, TAU); c.fillStyle = '#140a30'; c.fill(); c.lineWidth = 3; c.stroke(); c.clip();
   c.fillStyle = '#24124e'; c.beginPath(); c.ellipse(-20, 10, 120, 26, -.5, 0, TAU); c.fill(); const r = rng(71); for (let i = 0; i < 60; i++) { const a = r() * TAU + Tm * .02, d = Math.sqrt(r()); c.globalAlpha = .35 + .6 * Math.abs(Math.sin(Tm * 1.4 + i)); c.fillStyle = i % 4 ? '#ffffff' : '#c9a0ff'; c.fillRect(Math.cos(a) * 120 * d, Math.sin(a) * 88 * d, 2, 2); }
-  const F = window.FA_CEU; for (const q of F.LISTA) F.desenhar(c, q, (q.x - .5) * 225, (q.y - .48) * 165, .44, Tm, F.aberta(q.id) ? 1 : 0, F.acesa(q.id), 1.7);
+  const F = window.FA_CEU; for (const q of F.LISTA) F.desenhar(c, q, (q.x / 1300 - .5) * 225, (q.y / 900 - .45) * 175, .2 * q.e, Tm, F.aberta(q.id) ? 1 : 0, F.acesa(q.id), 1.7);
   c.restore();
 }

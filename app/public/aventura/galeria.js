@@ -26,7 +26,7 @@ export const PROVAS = {
   bastiao: { r: ['pressa', 'jejum', 'raios'], uid: 'juramentoAldric' }, cripta: { r: ['sede', 'raios', 'vidro'], uid: 'seloOzren' },
   fenda: { r: ['cerco', 'pressa', 'jejum'], uid: 'presasNagrath' }, trono: { r: ['vidro', 'jejum', 'pressa'], uid: 'coroaFome' },
 };
-export const PREMIO = { essencia: 150, ouro: 25, repete: 12 }; // ouro em abates do nível da luta
+export const PREMIO = { essencia: 40, ouro: 25, repete: 12 }; // ouro em abates do nível da luta
 const NOMES = ['Bronze', 'Prata', 'Ouro'], METAL = ['#b9aec9', '#d08a48', '#e2e8f4', '#ffcb45'];
 const relogio = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 

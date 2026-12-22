@@ -626,6 +626,8 @@ details.menuExtra{display:none}
 
 /* 7.2 Santuário: árvore e maestria */
 .sanctuaryTabs{display:flex;gap:6px}
+#shop.scr{padding:0!important;overflow:hidden;background:#150b33}#shop .sanCena{position:absolute;inset:0}#shop .sanTopo{position:absolute;left:clamp(14px,2.4vw,34px);top:clamp(10px,2vh,24px);max-width:min(520px,50vw);pointer-events:none}#shop .sanTopo h2{margin:2px 0 4px}#shop .sanTopo .lead{margin:0;font-size:17px;max-width:44ch}#shop .sanBase{position:absolute;left:clamp(14px,2.4vw,34px);bottom:clamp(12px,2.2vh,26px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:52vw}#shop .sanMago{font-size:15px;color:#c9b8ea}#shop .sanMago b{color:#fff6e4;font:700 18px var(--f-display)}#shop .sanFolha{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:84vh;overflow:auto;background:#1d1030;color:#eadfc8;border:4px solid #eadfc8;box-shadow:0 0 0 6px #0c0618;padding:26px 28px;text-align:left;z-index:3}#shop .sanFolhaB{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
 .ttree{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:10px}
 .trow{display:grid;grid-template-columns:110px 1fr auto 1fr;align-items:stretch;gap:10px;padding:10px;border:1px solid rgba(201,162,74,.35);border-radius:12px;background:radial-gradient(ellipse at 50% 0%,rgba(90,140,70,.18),rgba(14,10,24,.9))}
 .trow.locked{opacity:.45;filter:grayscale(.6)}
@@ -740,17 +742,11 @@ details.menuExtra{display:none}
   </div>
 </section>
 
-<section id="shop" class="scr center" hidden>
-  <div class="sheet tinta">
-    <p class="eyebrow">O céu de Kiradex</p>
-    <h2>Santuário</h2>
-    <p class="lead">Ligue as estrelas e escolha duas constelações. Elas valem na Aventura e no Ritual.</p>
-    <div class="sanctuaryLayout">
-      <div class="sanctuaryHero"><p class="eyebrow">Seu personagem</p><canvas id="sanHero" width="220" height="220" aria-label="Seu mago" style="display:block;margin:6px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--heroColor,#b57dff) 30%,transparent),#0e0b1c 70%);border:3px solid #c9a24a;box-shadow:0 0 30px color-mix(in srgb,var(--heroColor,#b57dff) 40%,transparent)"></canvas><h3 id="sanMageName">Mago</h3><p id="sanMageDesc"></p><button class="ghost" id="sanChangeMage">Trocar mago</button></div>
-      <div class="sanctuaryInv"><div class="sanctuaryTabs" role="tablist" aria-label="Inventário do santuário"><button id="sanTabUpgrade" class="on" role="tab" aria-selected="true">Constelações</button><button id="sanTabProfile" role="tab" aria-selected="false">Maestria</button></div><div id="sanUpgradePanel"></div><div id="sanProfilePanel" hidden><h3 id="sanProfileTitle">Sua tradição</h3><p id="sanProfileText"></p><p class="foot">Magias, Dons e Relíquias adquiridos durante uma partida aparecem na tela de pausa.</p><button class="ghost" id="sanProfileMage">Escolher outro mago</button></div></div>
-    </div>
-    <button class="btn" id="shopClose">Voltar</button>
-  </div>
+<section id="shop" class="scr" hidden>
+  <div id="sanUpgradePanel" class="sanCena"></div>
+  <div class="sanTopo"><p class="eyebrow">O céu de Kiradex</p><h2>Santuário</h2><p class="lead">Acenda estrelas com essência: cada estrela deixa a constelação mais forte. Duas ficam ligadas por vez.</p></div>
+  <div class="sanBase"><button class="btn" id="shopClose">Voltar</button><button class="ghost" id="sanTabProfile" aria-expanded="false">Maestria</button><button class="ghost" id="sanChangeMage">Trocar mago</button><span class="sanMago"><b id="sanMageName">Mago</b> <span id="sanMageDesc"></span></span><button id="sanTabUpgrade" hidden>Constelações</button><canvas id="sanHero" width="220" height="220" hidden></canvas></div>
+  <div id="sanProfilePanel" class="sanFolha" hidden><h3 id="sanProfileTitle">Sua tradição</h3><p id="sanProfileText"></p><p class="foot">Magias, Dons e Relíquias adquiridos durante uma partida aparecem na tela de pausa.</p><div class="sanFolhaB"><button class="ghost" id="sanProfileMage">Escolher outro mago</button><button class="btn" id="sanProfileClose">Fechar</button></div></div>
 </section>
 
 <section id="codex" class="scr center" hidden>
@@ -919,7 +915,7 @@ details.menuExtra{display:none}
 (()=>{
 'use strict';
 const BAL_NOVA_SHATTER=45,BAL_SPROUT_HEAL=.015;   // 6.8.4: valores escolhidos nos testes (veja BALANCEAMENTO-6.8.4.md)
-const GAME_VER='9.30.0',GAME_VER_NAME='9.30.0 — Bestiário da Aventura';
+const GAME_VER='9.31.0',GAME_VER_NAME='9.31.0 — Santuário das Estrelas';
 /* ================= CORE ================= */
 const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
@@ -1787,19 +1783,19 @@ PERM.push({id:'mast',hidden:true,max:10,ap:l=>{P.dmg*=1+.01*l;P.maxHp=Math.round
 function masteryOf(id){const m=(SAVE.mastery||(SAVE.mastery={}))[id]||0;let l=0;while(l<10&&m>=MASTERY_XP[l+1])l++;return{xp:m,lvl:l,next:l<10?MASTERY_XP[l+1]:null,prev:MASTERY_XP[l]}}
 function masteryTitle(l){return l>=10?'Grão-Mestre':l>=8?'Mestre':l>=5?'Veterano':l>=1?'Aprendiz':''}
 /* constelações (ceu.js): P.cs guarda as acesas. Com o Santuário igual para todos, perm vem vazio e nenhuma vale */
-for(const q of FA_CEU.LISTA)PERM.push({id:'c_'+q.id,hidden:true,max:1,ap:()=>{(P.cs||(P.cs={}))[q.id]=1;if(q.id==='fenix'){P.maxHp=Math.round(P.maxHp*.8);P.hp=P.maxHp}if(q.id==='lobo')P.csDano=1.1}});
+for(const q of FA_CEU.LISTA)PERM.push({id:'c_'+q.id,hidden:true,max:3,ap:l=>{(P.cs||(P.cs={}))[q.id]=l;if(q.id==='fenix'){P.maxHp=Math.round(P.maxHp*FA_CEU.v('fenix','corta',l));P.hp=P.maxHp}if(q.id==='lobo')P.csDano=1.1}});
 FA_CEU.ligar({save:()=>SAVE,guardar:()=>persist(),som:s=>{try{initAudio();sfx(s,0)}catch(e){}}});
 /* a cada quadro: o escudo da Torre e a pressa do Lobo */
-function csPasso(dt){const c=P.cs;if(!c)return;if(c.lobo&&P.hp<P.maxHp*.5)for(const k in P.cds)P.cds[k]=Math.max(0,P.cds[k]-dt*.4);P.csErr=Math.max(0,(P.csErr||0)-dt);
-  if(c.torre){P.csTcd=Math.max(0,(P.csTcd||0)-dt);const m=Math.hypot(P.x-(P.csX??P.x),P.y-(P.csY??P.y));P.csX=P.x;P.csY=P.y;P.csPar=m<dt*30?(P.csPar||0)+dt:0;if(!P.csEsc&&P.csTcd<=0&&P.csPar>1){P.csEsc=1;ring(P.x,P.y,60,'#ffd970',.4,3);if(P===LP)sfx('crystal',0)}if(P.csEsc&&Math.random()<dt*14){const a=Math.random()*TAU;spark(P.x+Math.cos(a)*26,P.y+Math.sin(a)*26,0,-20,.5,2.6,'#ffd970',.9)}}}
+function csPasso(dt){const c=P.cs;if(!c)return;if(c.lobo&&P.hp<P.maxHp*.5)for(const k in P.cds)P.cds[k]=Math.max(0,P.cds[k]-dt*FA_CEU.v('lobo','pressa',c.lobo));P.csErr=Math.max(0,(P.csErr||0)-dt);
+  if(c.torre){P.csTcd=Math.max(0,(P.csTcd||0)-dt);const m=Math.hypot(P.x-(P.csX??P.x),P.y-(P.csY??P.y));P.csX=P.x;P.csY=P.y;P.csPar=m<dt*30?(P.csPar||0)+dt:0;if(!P.csEsc&&P.csTcd<=0&&P.csPar>FA_CEU.v('torre','parado',c.torre)){P.csEsc=1;ring(P.x,P.y,60,'#ffd970',.4,3);if(P===LP)sfx('crystal',0)}if(P.csEsc&&Math.random()<dt*14){const a=Math.random()*TAU;spark(P.x+Math.cos(a)*26,P.y+Math.sin(a)*26,0,-20,.5,2.6,'#ffd970',.9)}}}
 function syncMasteryPerm(){SAVE.perm.mast=masteryOf(SAVE.mage).lvl}
 function masteryGain(){const id=SAVE.mage;if(!MAGES[id])return 0;const g=Math.round(wave.n*12+runBossKills*60+(RUN.won?400:0));const before=masteryOf(id).lvl;SAVE.mastery[id]=(SAVE.mastery[id]||0)+g;const after=masteryOf(id).lvl;RUN.mastGain={g,before,after,id};return g}
 function renderMastery(){const c=$('sanProfilePanel');if(!c)return;
   c.innerHTML=`<p class="foot">Jogar com um mago aumenta a maestria dele: ondas, chefes derrotados e vitórias dão experiência. Cada nível deixa esse mago um pouco mais forte e desbloqueia visuais.</p><div class="mast">${Object.values(MAGES).map(m=>{const q=masteryOf(m.id),k=q.next?(q.xp-q.prev)/(q.next-q.prev):1,nr=Object.keys(MASTERY_REW).map(Number).find(n=>n>q.lvl);
     return `<div class="mrow${SAVE.mage===m.id?' cur':''}" style="--mc:${m.col}"><canvas width="64" height="64" data-m="${m.id}"></canvas><div class="minf"><b>${m.name} <small>${masteryTitle(q.lvl)||'sem maestria'}</small></b><div class="mbar"><i style="width:${Math.round(k*100)}%"></i></div><small>Nível ${q.lvl}/10 · ${fmt(q.xp)}${q.next?' / '+fmt(q.next):''} exp${nr?' · próximo: '+MASTERY_REW[nr]+' (nível '+nr+')':' · maestria completa'}</small></div><span class="mlv">${q.lvl}</span></div>`}).join('')}</div>
-    <h4 class="mh">Recompensas da maestria</h4><ul class="mrew">${Object.entries(MASTERY_REW).map(([n,t])=>`<li><b>Nível ${n}</b> ${t}</li>`).join('')}</ul><p class="foot">No multijogador com o Santuário igual para todos, a maestria e as constelações ficam desligadas. Os visuais da maestria aparecem só para você.</p><button class="ghost" id="sanProfileMage">Escolher outro mago</button>`;
+    <h4 class="mh">Recompensas da maestria</h4><ul class="mrew">${Object.entries(MASTERY_REW).map(([n,t])=>`<li><b>Nível ${n}</b> ${t}</li>`).join('')}</ul><p class="foot">No multijogador com o Santuário igual para todos, a maestria e as constelações ficam desligadas. Os visuais da maestria aparecem só para você.</p><div class="sanFolhaB"><button class="ghost" id="sanProfileMage">Escolher outro mago</button><button class="btn" id="sanProfileClose">Fechar</button></div>`;
   c.querySelectorAll('canvas[data-m]').forEach(cv=>grimPortrait(cv,'mage',cv.dataset.m,false));
-  $('sanProfileMage').onclick=()=>{mageBackTo='shop';openMages()}}
+  $('sanProfileMage').onclick=()=>{mageBackTo='shop';openMages()};$('sanProfileClose').onclick=()=>{sanctuaryTab('upgrade');$('sanTabProfile').focus()}}
 
 let merchantOpen=false;
 /* ================= RUN STATE ================= */
@@ -1902,7 +1898,7 @@ function spellOf(slot){return SPELLS[P.mage.kit[slot]]}
 function cast(slot,tx,ty){
   if(RUN.city||state!=='play'||P.down)return;const id=P.mage.kit[slot],s=SPELLS[id];if(!s||P.cds[slot]>0)return;
   if((id==='spark'&&!boltTarget(tx,ty,400))||(id==='chainLightning'&&!boltTarget(tx,ty))){if(slot!=='basic'&&noManaT<=0&&P===LP){txt(P.x,P.y-30,'sem alvo','#f4ef8c',15,.6,true);noManaT=.5}return}
-  let free=false;const csCheia=P.cs&&P.cs.mare&&slot!=='basic'&&slot!=='blink'&&P.mana>=P.maxMana*.98;
+  let free=false;const csCheia=P.cs&&P.cs.mare&&slot!=='basic'&&slot!=='blink'&&P.mana>=P.maxMana*.98,csMare=csCheia?FA_CEU.v('mare','ritual',P.cs.mare):1;
   if(slot!=='basic'&&P.echoEvery&&P.castCount>=P.echoEvery)free=true;
   if(slot!=='basic'&&(P.freeNext||P.arcFree))free=true;const cost=s.cost*(P.costMul||1);
   if(!free&&P.mana<cost){if(P===LP)noMana();return}
@@ -1914,13 +1910,13 @@ function cast(slot,tx,ty){
   if(P===LP)TUT.c[slot]=(TUT.c[slot]||0)+1;
   P.cds[slot]=spellCd(P,slot);
   P.face=Math.atan2(ty-P.y,tx-P.x);const ox=P.x,oy=P.y,v0=VOLLEY;P.blinkFrom=null;
-  const ph0=HC;if(slot==='basic')HC={mul:ph0.mul,noUlt:ph0.noUlt,vol:ph0.vol,basic:ph0.basic||1};else if(csCheia){HC={mul:ph0.mul*1.4,noUlt:ph0.noUlt,vol:ph0.vol,basic:ph0.basic};ring(P.x,P.y,80,'#8f8cff',.4,4);txt(P.x,P.y-34,'MARÉ CHEIA','#b9b6ff',15,.7,true)}
+  const ph0=HC;if(slot==='basic')HC={mul:ph0.mul,noUlt:ph0.noUlt,vol:ph0.vol,basic:ph0.basic||1};else if(csCheia){HC={mul:ph0.mul*csMare,noUlt:ph0.noUlt,vol:ph0.vol,basic:ph0.basic};ring(P.x,P.y,80,'#8f8cff',.4,4);txt(P.x,P.y-34,'MARÉ CHEIA','#b9b6ff',15,.7,true)}
   try{
   SPELL_FN[id](tx,ty);const vol=VOLLEY!==v0?VOLLEY:0;
   if(slot==='basic'&&P.runeblade){P.rbN=(P.rbN||0)+1;if(P.rbN>=6){P.rbN=0;explode(P.x,P.y,130,35,'blast',0,'#c9a8ff')}}
-  if(P.cs&&slot!=='basic'&&slot!=='blink'){P.csUlt=id;if(P.cs.espelho&&(P.csN=(P.csN||0)+1)>10){P.csN=0;const who=P,k=HC.mul;txt(P.x,P.y-50,'ESPELHO','#bfe4ff',16,.9,true);after(.22,()=>{if(state!=='play'||who.down)return;const pv=HC;HC={mul:k,noUlt:true,vol:0,basic:0};try{SPELL_FN[id](tx,ty)}finally{HC=pv}})}}
-  if(slot==='blink'&&P.cs&&P.cs.errante&&P.csUlt&&!(P.csErr>0)){const who=P,u=P.csUlt,mx=P.blinkFrom?P.blinkFrom.x:ox,my=P.blinkFrom?P.blinkFrom.y:oy;P.csErr=4;burst(mx,my,16,'#9be86f',200,.5,3);
-    after(.12,()=>{if(state!=='play'||who.down)return;const e=nearestEnemy(mx,my,360),sx=who.x,sy=who.y,f=who.face;who.x=mx;who.y=my;try{castReduced(SPELL_FN[u],e?e.x:mx+Math.cos(f)*60,e?e.y:my+Math.sin(f)*60,.5)}finally{who.x=sx;who.y=sy;who.face=f}})}
+  if(P.cs&&slot!=='basic'&&slot!=='blink'){P.csUlt=id;if(P.cs.espelho&&(P.csN=(P.csN||0)+1)>FA_CEU.v('espelho','cada',P.cs.espelho)){P.csN=0;const who=P,k=HC.mul;txt(P.x,P.y-50,'ESPELHO','#bfe4ff',16,.9,true);after(.22,()=>{if(state!=='play'||who.down)return;const pv=HC;HC={mul:k,noUlt:true,vol:0,basic:0};try{SPELL_FN[id](tx,ty)}finally{HC=pv}})}}
+  if(slot==='blink'&&P.cs&&P.cs.errante&&P.csUlt&&!(P.csErr>0)){const who=P,u=P.csUlt,mx=P.blinkFrom?P.blinkFrom.x:ox,my=P.blinkFrom?P.blinkFrom.y:oy,ef=FA_CEU.v('errante','forca',P.cs.errante);P.csErr=FA_CEU.v('errante','cd',P.cs.errante);burst(mx,my,16,'#9be86f',200,.5,3);
+    after(.12,()=>{if(state!=='play'||who.down)return;const e=nearestEnemy(mx,my,360),sx=who.x,sy=who.y,f=who.face;who.x=mx;who.y=my;try{castReduced(SPELL_FN[u],e?e.x:mx+Math.cos(f)*60,e?e.y:my+Math.sin(f)*60,ef)}finally{who.x=sx;who.y=sy;who.face=f}})}
   // the mirror image stays where the blink started (blinkMove reports the origin for local and remote players alike)
   if(slot==='blink'&&P.mirror){const who=P,mx=P.blinkFrom?P.blinkFrom.x:ox,my=P.blinkFrom?P.blinkFrom.y:oy;burst(mx,my,20,P.mage.col,200,.5,3);
     for(let i=0;i<4;i++)after(.3+i*.4,()=>{if(state!=='play'||who.down)return;const e=nearestEnemy(mx,my,520);if(!e)return;const sx=who.x,sy=who.y;who.x=mx;who.y=my;try{castReduced(SPELL_FN[who.mage.kit.basic],e.x,e.y,MIRROR_K)}finally{who.x=sx;who.y=sy}})}
@@ -2115,7 +2111,7 @@ function kill(e){
   dropCoins(x,y,e.elite?6:(e.type==='brute'||e.type==='summoner')?2:Math.random()<.35?1:0);
   const r=Math.random();if(r<.025)gems.push({x,y,vx:rand(-60,60),vy:rand(-60,60),v:0,k:'heart'});else if(r<.07)gems.push({x,y,vx:rand(-60,60),vy:rand(-60,60),v:0,k:'mana'});
 }
-function hitPlayer(dmg,x,y){if(P.isCrystal){crystalHit(dmg);return}if(P.isEscort){ruptEscortHit(dmg);return}if(P.isWorld)return;if(P.inv>0||P.down||P.picking||P.cloakT>0||state!=='play')return;if(P.csEsc){P.csEsc=0;P.csTcd=12;P.csPar=0;P.inv=.6;P.st.blk+=dmg;ring(P.x,P.y,90,'#ffd970',.5,5);burst(P.x,P.y,22,'#ffd970',260,.5,3);txt(P.x,P.y-40,'TORRE','#ffd970',16,.8,true);if(P===LP)sfx('crystal',0);return}if(P.csDano)dmg*=P.csDano;if(P.windT>0&&zeDodge())return;if(P.ultT>0)dmg*=.5;if(P.resoT>0)dmg*=.7;if(P.haloT>0)dmg*=1-(P.haloK||.25);if(P.dr)dmg*=1-P.dr;if(P.rdm)dmg*=P.rdm;if(P.temper!==undefined){dmg*=1-Math.min(P.temperMax||.2,.002*P.temper);feTemper(P,dmg*.8);P.temperHitT=T}else{for(const o of players)if(o.temper!==undefined&&o.ultT>0&&!o.down&&o.mage.kit.ult==='livingfort'&&Math.hypot(o.x-P.x,o.y-P.y)<300){dmg*=.7;feTemper(o,dmg*.3);break}}
+function hitPlayer(dmg,x,y){if(P.isCrystal){crystalHit(dmg);return}if(P.isEscort){ruptEscortHit(dmg);return}if(P.isWorld)return;if(P.inv>0||P.down||P.picking||P.cloakT>0||state!=='play')return;if(P.csEsc){P.csEsc=0;P.csTcd=FA_CEU.v('torre','volta',P.cs.torre);P.csPar=0;P.inv=.6;P.st.blk+=dmg;ring(P.x,P.y,90,'#ffd970',.5,5);burst(P.x,P.y,22,'#ffd970',260,.5,3);txt(P.x,P.y-40,'TORRE','#ffd970',16,.8,true);if(P===LP)sfx('crystal',0);return}if(P.csDano)dmg*=P.csDano;if(P.windT>0&&zeDodge())return;if(P.ultT>0)dmg*=.5;if(P.resoT>0)dmg*=.7;if(P.haloT>0)dmg*=1-(P.haloK||.25);if(P.dr)dmg*=1-P.dr;if(P.rdm)dmg*=P.rdm;if(P.temper!==undefined){dmg*=1-Math.min(P.temperMax||.2,.002*P.temper);feTemper(P,dmg*.8);P.temperHitT=T}else{for(const o of players)if(o.temper!==undefined&&o.ultT>0&&!o.down&&o.mage.kit.ult==='livingfort'&&Math.hypot(o.x-P.x,o.y-P.y)<300){dmg*=.7;feTemper(o,dmg*.3);break}}
   if(P.aegis&&T>=(P.aegisCd||0)){P.aegisN=(P.aegisN||0)+1;if(P.aegisN>=3){P.aegisN=0;P.aegisCd=T+1.2;P.inv=.5;ring(P.x,P.y,140,'#fff3c4',.6,5);burst(P.x,P.y,30,'#fff3c4',300,.5,3);knock(P.x,P.y,160,500);txt(P.x,P.y-40,'BLOQUEADO','#fff3c4',16,.8,true);P.st.blk+=dmg;return}}
   if(P.lshieldT>0&&P.lshield>0){const ab=Math.min(P.lshield,dmg);P.lshield-=ab;dmg-=ab;P.st.blk+=ab;burst(P.x,P.y,8,'#fff1b8',180,.35,3);if(P.lshield<=0){P.lshieldT=0;ring(P.x,P.y,50,'#fff1b8',.3,3)}if(dmg<=0){P.inv=.3;return}}
   if(P.shieldT>0&&P.shield>0){const ab=Math.min(P.shield,dmg);P.shield-=ab;dmg-=ab;P.st.blk+=ab;const fe=nearestEnemy(x!==undefined?x:P.x,y!==undefined?y:P.y,70);if(fe&&fe.type!=='boss'){fe.frozen=Math.max(fe.frozen,1.6);fe.chill=3}burst(P.x,P.y,10,'#bff4ff',200,.4,3);if(P.shield<=0){P.shieldT=0;ring(P.x,P.y,60,'#bff4ff',.3,3)}if(dmg<=0){P.inv=.3;return}}if(P.armor){const k=Math.pow(.9,P.armor);P.st.blk+=dmg*(1-k);dmg*=k}if(P.ward>0){const ab=Math.min(P.ward,dmg);P.ward-=ab;dmg-=ab;P.st.blk+=ab;ring(P.x,P.y,34,'#8fd0ff',.25,2);if(dmg<=0){P.inv=.35;return}}
@@ -2125,7 +2121,7 @@ function hitPlayer(dmg,x,y){if(P.isCrystal){crystalHit(dmg);return}if(P.isEscort
   if(P.hp<=0){
     if(RUN.world){ewRespawn();return}
     if(P.immortal&&!P.immUsed){P.immUsed=true;P.hp=Math.max(1,Math.round(P.maxHp*.3));P.inv=3;burst(P.x,P.y,60,'#ffffff',400,.8,4);ring(P.x,P.y,260,'#f0e6ff',.7,6);knock(P.x,P.y,300,700);if(P===LP)showBanner('Imortal','Você se recusou a cair. Volta na próxima onda.',2,'#f0e6ff');sfx('relic',0);return}
-    if(P.phoenix||P.cs&&P.cs.fenix){if(P.phoenix)P.phoenix=false;else{P.cs.fenix=0;for(const k in P.cds)P.cds[k]=0}P.hp=Math.ceil(P.maxHp*.5);P.inv=2.5;if(!NET.role)eprojs.length=0;explode(P.x,P.y,300,80,'blast',3,'#ff7b30');knock(P.x,P.y,340,800);ring(P.x,P.y,380,'#ffb86b',.9,8);burst(P.x,P.y,100,'#ff9a3c',600,1,5);flash(P.x,P.y,500,'#ff7b30');slowmo(.8,.3);if(P===LP)showBanner('Fênix','Você renasceu das cinzas',2,'#ff9a3c');sfx('relic',0);return}
+    if(P.phoenix||P.cs&&P.cs.fenix){const fv=P.phoenix?.5:FA_CEU.v('fenix','vida',P.cs.fenix);if(P.phoenix)P.phoenix=false;else{P.cs.fenix=0;for(const k in P.cds)P.cds[k]=0}P.hp=Math.ceil(P.maxHp*fv);P.inv=2.5;if(!NET.role)eprojs.length=0;explode(P.x,P.y,300,80,'blast',3,'#ff7b30');knock(P.x,P.y,340,800);ring(P.x,P.y,380,'#ffb86b',.9,8);burst(P.x,P.y,100,'#ff9a3c',600,1,5);flash(P.x,P.y,500,'#ff7b30');slowmo(.8,.3);if(P===LP)showBanner('Fênix','Você renasceu das cinzas',2,'#ff9a3c');sfx('relic',0);return}
     P.hp=0;if(boss&&!boss.dead)RUN.bossFall=true;
     if(NET.role){P.down=true;P.reviveT=0;if(P.ultT>0)P.ultEndAt=T;P.ultT=0;for(const e of enemies)if(e.infBy===P){e.infBy=null;e.infH=0}P.downT=0;P.out=false;burst(P.x,P.y,60,P.mage.col,400,.9,4);nfx('K'+QX(P.x)+QX(P.y)+c1(ci(P.mage.col))+c1(1));
       if(P===LP)showBanner('Você caiu','Um aliado pode reerguer você ficando por perto',2.6,'#ff4d6d');else showBanner((P.name||'Um aliado')+' caiu','Fique perto para reerguer',2,'#ff4d6d');
@@ -6019,7 +6015,7 @@ function mageInfoOpen(id){const m=MAGES[id],pn=$('magePanel');if(!m||!pn)return;
 function hideAll(){for(const s of SCREENS)$(s).hidden=true}
 let settingsFrom='menu',shopFrom='menu';
 function backToMenu(){if(!$('settings').hidden){closeSettings();return}if(!$('shop').hidden){closeShop();return}show('menu');refreshMenu()}
-function refreshMenu(){if($('radioSub'))$('radioSub').textContent=(SAVE.set.station&&SAVE.set.station!=='auto'?'':'rodízio · ')+stationName();const mg=MAGES[SAVE.mage]||MAGES.ignis;{const q=masteryOf(mg.id);$('magoSub').textContent=mg.name+', '+mg.title+(q.lvl?' · '+masteryTitle(q.lvl)+' '+q.lvl:'')}$('startSub').textContent=mg.name+' · '+(DIFF[SAVE.diff]||DIFF.normal).name;$('essM').textContent=fmt(SAVE.essence)+' de essência';
+function refreshMenu(){if($('radioSub'))$('radioSub').textContent=(SAVE.set.station&&SAVE.set.station!=='auto'?'':'rodízio · ')+stationName();const mg=MAGES[SAVE.mage]||MAGES.ignis;{const q=masteryOf(mg.id);$('magoSub').textContent=mg.name+', '+mg.title+(q.lvl?' · '+masteryTitle(q.lvl)+' '+q.lvl:'')}$('startSub').textContent=mg.name+' · '+(DIFF[SAVE.diff]||DIFF.normal).name;$('essM').textContent=fmt(SAVE.essence)+' de essência'+(FA_CEU.pronta()?' · uma estrela pronta':'');
   {const ex=SAVE.mode!=='inf';$('mExp').classList.toggle('on',ex);$('mInf').classList.toggle('on',!ex);$('mExp').setAttribute('aria-checked',ex);$('mInf').setAttribute('aria-checked',!ex);$('modeInfo').textContent=(ex?'30 ondas, 5 cenários e a batalha final contra o Devorador':'Ondas sem fim, cada vez mais difíceis')+(SAVE.chaos?' · DESORDEM: todas as cartas Prismáticas + 60 exclusivas':'');$('mChaos').textContent=SAVE.chaos?'✦ Desordem: ligada':'Desordem: desligada';$('mChaos').style.borderColor=SAVE.chaos?'#d8a6ff':''}
   $('diffInfo').textContent=SAVE.diff==='pesadelo'?' · Pesadelo: inimigos mais fortes, 60% mais essência':'';$('dN').classList.toggle('on',SAVE.diff!=='pesadelo');$('dP').classList.toggle('on',SAVE.diff==='pesadelo');$('dN').setAttribute('aria-checked',SAVE.diff!=='pesadelo');$('dP').setAttribute('aria-checked',SAVE.diff==='pesadelo');
   $('bestM').textContent=SAVE.best?'Recorde '+fmt(SAVE.best)+' pontos · melhor onda '+roman(SAVE.bestWave||1)+' · '+(SAVE.runs||0)+' partidas':'Nenhuma partida ainda';
@@ -6035,11 +6031,11 @@ function openMages(){
     deck.appendChild(b)});
   show('mages');
 }
-function sanctuaryTab(which){const tabs={upgrade:['sanTabUpgrade','sanUpgradePanel'],profile:['sanTabProfile','sanProfilePanel']};for(const [k,[b,pn]] of Object.entries(tabs)){const on=k===which;if($(pn))$(pn).hidden=!on;if($(b)){$(b).classList.toggle('on',on);$(b).setAttribute('aria-selected',String(on))}}if(which==='profile')renderMastery()}
+function sanctuaryTab(which){const on=which==='profile';$('sanProfilePanel').hidden=!on;$('sanTabProfile').setAttribute('aria-expanded',String(on));if(on){renderMastery();$('sanProfilePanel').scrollTop=0;$('sanProfileClose').focus({preventScroll:true})}}
 function refreshSanctuaryMage(){const mg=MAGES[SAVE.mage]||MAGES.ignis;const el=$('shop');el.style.setProperty('--heroColor',mg.col);el.style.setProperty('--heroHighlight',mg.robe);el.style.setProperty('--heroShade',mg.robe2);$('sanMageName').textContent=mg.name;{const c=$('sanHero');if(c){GRIM.sanId=SAVE.mage;const id=SAVE.mage;let nf=0;(function loop(){if(GRIM.sanId!==id||(nf++>40&&$('shop').hidden)||!document.body.contains(c))return;const oT=T;try{T=performance.now()/1000;grimPortrait(c,'mage',id,false)}finally{T=oT}requestAnimationFrame(loop)})()}}$('sanMageDesc').textContent=mg.title;$('sanProfileTitle').textContent=mg.name+' · '+mg.title;$('sanProfileText').textContent=mg.desc+' '+mg.passive}
 function openShop(from){shopFrom=from;sanctuaryTab('upgrade');refreshSanctuaryMage();renderShop();show('shop')}
 function closeShop(){if(ceuTela)ceuTela.fechar();show(shopFrom);refreshMenu()}
-let ceuTela=null;function renderShop(){if(!ceuTela)ceuTela=FA_CEU.montar($('sanUpgradePanel'));else ceuTela.mostrar()}
+let ceuTela=null;function renderShop(){if(!ceuTela)ceuTela=FA_CEU.montar($('sanUpgradePanel'),{cor:()=>(MAGES[SAVE.mage]||MAGES.ignis).col,manto:()=>(MAGES[SAVE.mage]||MAGES.ignis).robe2});else ceuTela.mostrar()}
 function codexLegacy(){
   const cs=COMBOS.map(c=>`<li class="${SAVE.combos[c.id]?'got':''}"><b style="color:${c.col}">${c.name}${c.team?' · time':''}</b><span><b>Como ativar:</b> ${c.how}. <b>Resultado:</b> ${c.eff}.${SAVE.combos[c.id]?' · Descoberto!':''}</span></li>`).join('');
   const SN={basic:'Clique',q:'Q',e:'E',r:'R',c:'C',blink:'Espaço',ult:'F'};
@@ -6246,7 +6242,7 @@ function goMenu(){if(NET.role){leaveRoom();return}state='menu';reset();show('men
 
 let modeEntry='solo';function openModeSelect(kind){modeEntry=kind;refreshMenu();$('modeConfirm').textContent=kind==='multi'?'Continuar com amigos':'Começar ritual';show('modeSelect')}
 $('modeConfirm').onclick=()=>{if(modeEntry==='multi')openMP();else startGame()};$('modeBack').onclick=()=>{show('menu');refreshMenu()};
-$('sanTabUpgrade').onclick=()=>sanctuaryTab('upgrade');$('sanTabProfile').onclick=()=>sanctuaryTab('profile');$('sanChangeMage').onclick=$('sanProfileMage').onclick=()=>{mageBackTo='shop';openMages()};
+$('sanTabUpgrade').onclick=()=>sanctuaryTab('upgrade');$('sanTabProfile').onclick=()=>sanctuaryTab($('sanProfilePanel').hidden?'profile':'upgrade');$('sanProfileClose').onclick=()=>{sanctuaryTab('upgrade');$('sanTabProfile').focus()};$('sanChangeMage').onclick=$('sanProfileMage').onclick=()=>{mageBackTo='shop';openMages()};
 $('start').onclick=()=>openModeSelect('solo');$('cityB').onclick=()=>startCity();$('again').onclick=()=>{if(NET.role){state='menu';reset();NET.phase='party';NET.pready=false;sendParty();advertise();showParty()}else startGame()};$('magesB').onclick=()=>{mageBackTo='menu';openMages()};if($('heroSwap'))$('heroSwap').onclick=()=>{mageBackTo='menu';openMages()};$('magesBack').onclick=()=>{if(mageBackTo==='shop'){openShop(shopFrom)}else{show('menu');refreshMenu()}};
 $('shopB').onclick=()=>openShop('menu');$('shopO').onclick=()=>openShop('over');$('shopClose').onclick=closeShop;
 $('codexB').onclick=openCodex;$('codexBack').onclick=()=>{show('menu');refreshMenu()};

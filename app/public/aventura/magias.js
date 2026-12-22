@@ -49,7 +49,7 @@ export function criarMagias(A, grim) {
     }
     if (!gratis && slot !== 'clique' && slot !== 'desloc') {
       S.ultima = anel ? S.ultima : slot;
-      if (ceu('espelho') && (S.csN = (S.csN || 0) + 1) > 10) { S.csN = 0; S.eco.push({ slot, original: { forma: def.forma, el: [...def.el], runas: [...(def.runas || [])] }, t: .3, ax: J.ax, ay: J.ay, mult: 1, anel }); E.txt(J.x, J.y - 52, 'Espelho!', '#bfe4ff', 16, .9, true); E.sfx('crystal', .05); }
+      if (ceu('espelho') && (S.csN = (S.csN || 0) + 1) > window.FA_CEU.v('espelho', 'cada', ceu('espelho'))) { S.csN = 0; S.eco.push({ slot, original: { forma: def.forma, el: [...def.el], runas: [...(def.runas || [])] }, t: .3, ax: J.ax, ay: J.ay, mult: 1, anel }); E.txt(J.x, J.y - 52, 'Espelho!', '#bfe4ff', 16, .9, true); E.sfx('crystal', .05); }
     }
     if (slot === 'desloc' && !gratis && ceu('errante') && S.ultima && !(S.csErr > 0)) deixarParaTras();
     const rec = S.secreta(def, anel); if (rec) { X.lancar(rec, sp, mult); if (!A.treino && A.aoDescobrir) A.aoDescobrir(rec, def, sp); return true; }
@@ -60,8 +60,8 @@ export function criarMagias(A, grim) {
   };
   /* Errante: a última magia de toque sai de onde você estava; as que caem no chão caem ali mesmo */
   function deixarParaTras() {
-    const d = S.equip[S.ultima]; if (!d || d.forma === 'aura' || FORMAS[d.forma].continuo) return; S.csErr = 4; const { ax, ay } = J; if (['marca', 'explosao', 'invocacao'].includes(d.forma)) { J.ax = J.x; J.ay = J.y; }
-    S.lancar(S.ultima, .5, true, 0); J.ax = ax; J.ay = ay; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; E.spark(J.x, J.y, Math.cos(a) * 150, Math.sin(a) * 120, .5, 3, '#9be86f', .93); }
+    const d = S.equip[S.ultima]; if (!d || d.forma === 'aura' || FORMAS[d.forma].continuo) return; S.csErr = window.FA_CEU.v('errante', 'cd', ceu('errante')); const { ax, ay } = J; if (['marca', 'explosao', 'invocacao'].includes(d.forma)) { J.ax = J.x; J.ay = J.y; }
+    S.lancar(S.ultima, window.FA_CEU.v('errante', 'forca', ceu('errante')), true, 0); J.ax = ax; J.ay = ay; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; E.spark(J.x, J.y, Math.cos(a) * 150, Math.sin(a) * 120, .5, 3, '#9be86f', .93); }
   }
   const origem = () => ({ x: J.x + Math.cos(J.face) * 26, y: J.y + Math.sin(J.face) * 26 - 4 });
   const mira = (max) => { let dx = J.ax - J.x, dy = J.ay - J.y; const L = Math.hypot(dx, dy); if (L > max) { dx *= max / L; dy *= max / L; } return { x: J.x + dx, y: J.y + dy }; };
@@ -300,7 +300,7 @@ export function criarMagias(A, grim) {
     const def = S.equip[slot]; if (!sabeForma(def.forma, J, grim)) return;
     if (C) { if (!antes) S.lancar(slot); return; } // já há um círculo aberto: esta sai simples
     const sup = slot === 'v', sp = compilar(def, J, 0, sup); if (J.mana < sp.mana) { S.lancar(slot); return; }
-    const cheia = ceu('mare') && J.mana >= J.maxMana * .99 && S.aneis(slot) > 0, rit = (sup ? .8 : 1) * (S.ritmo || 1);
+    const cheia = ceu('mare') && J.mana >= J.maxMana * window.FA_CEU.v('mare', 'cheia', ceu('mare')) && S.aneis(slot) > 0, rit = (sup ? .8 : 1) * (S.ritmo || 1);
     S.carga = { slot, def, sp, sup, t: cheia ? TEMPO_ANEL[1] * rit : 0, n: 0, ritmo: (sup ? .8 : 1) * (S.ritmo || 1) }; if (sup) E.sfx('omen', 0);
   }
   /* abrir um painel ou perder o foco não pode soltar a magia */
@@ -311,7 +311,7 @@ export function criarMagias(A, grim) {
     if (A.oposto) for (let i = A.oposto.ents.length - 1; i >= 0; i--) { if (i >= A.oposto.ents.length) continue; const p = A.oposto.ents[i]; if (p.k === 'proj' && dentro(p)) { faiscas(p.x, p.y, p.sp, 4, 120); A.oposto.ents.splice(i, 1); } } };
   S.update = (dt, keys) => {
     S.semMana = Math.max(0, S.semMana - dt); S.tremorT = Math.max(0, S.tremorT - dt); S.aguaT = Math.max(0, S.aguaT - dt); S.mordT = Math.max(0, S.mordT - dt); NOV.update(dt);
-    { const q = ceu('lobo') && J.hp < J.maxHp * .5 ? dt * 1.4 : dt; for (const k in S.cds) S.cds[k] = Math.max(0, S.cds[k] - q); S.csErr = Math.max(0, (S.csErr || 0) - dt); }
+    { const q = ceu('lobo') && J.hp < J.maxHp * .5 ? dt * (1 + window.FA_CEU.v('lobo', 'pressa', ceu('lobo'))) : dt; for (const k in S.cds) S.cds[k] = Math.max(0, S.cds[k] - q); S.csErr = Math.max(0, (S.csErr || 0) - dt); }
     const seg = { clique: keys.clique != null ? keys.clique : E.mouse.down, q: !!keys.q, e: false, r: !!keys.r, f: !!keys.f, k1: !!keys.mdir, k2: !!keys.h, v: !!keys.v };
     // a tecla E fica com a interação quando há algo perto; fora disso lança a magia do E
     seg.e = !!keys.e && !A.temInteracao;

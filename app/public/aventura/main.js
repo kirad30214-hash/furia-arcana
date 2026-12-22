@@ -185,7 +185,7 @@ function montar() {
     if (J.morto > 0 || (J.inv > 0 && !quieto)) return;
     { const q = A.reg && M.ilhas.find(i => i.reg === A.reg); if (q && q.bio && q.bio.danoEm) d *= q.bio.danoEm(J.x, J.y); } // rasgos e terra purificada (Fenda)
     if (J.cs.lobo) d *= 1.1; d *= J.provaDano || 1; // regra Vidro da Galeria
-    if (J.csEsc && !quieto) { J.csEsc = false; J.csTorreT = 12; J.csPar = 0; J.inv = .6; E.txt(J.x, J.y - 48, 'Torre!', '#ffd970', 17, .9, true); E.sfx('crystal', 0); for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; E.spark(J.x, J.y, Math.cos(a) * 230, Math.sin(a) * 185, .5, 3.4, i % 2 ? '#ffd970' : '#ffffff', .92); } return; }
+    if (J.csEsc && !quieto) { J.csEsc = false; J.csTorreT = window.FA_CEU.v('torre', 'volta', J.cs.torre); J.csPar = 0; J.inv = .6; E.txt(J.x, J.y - 48, 'Torre!', '#ffd970', 17, .9, true); E.sfx('crystal', 0); for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; E.spark(J.x, J.y, Math.cos(a) * 230, Math.sin(a) * 185, .5, 3.4, i % 2 ? '#ffd970' : '#ffffff', .92); } return; }
     if (J.peleDePedra && !quieto && J.semDano > 8) { d *= .5; E.txt(J.x, J.y - 48, 'bloqueio!', '#f0d8a0', 14, .8, true); E.sfx('crystal', .05); }
     if (J.guarda && !quieto && !(J.guardaT > 0)) { J.guardaT = 10; J.inv = .5; E.txt(J.x, J.y - 48, 'aparado!', '#f0cf7a', 17, .9, true); E.sfx('crystal', 0); for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; E.spark(J.x, J.y, Math.cos(a) * 200, Math.sin(a) * 160, .45, 3, i % 2 ? '#f0cf7a' : '#ffffff', .92); } return; }
     /* 9.20: o Darumi agora repete as magias (magias.js) */ if (false && J.darumi && !quieto && !(J.darumiT > 0)) { J.darumiT = 12; J.inv = .5; E.txt(J.x, J.y - 48, 'devolvido!', '#dff0ff', 17, .9, true); E.sfx('crystal', 0); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; E.spark(J.x, J.y, Math.cos(a) * 330, Math.sin(a) * 260, .5, 3.5, i % 2 ? '#ffffff' : '#a9d8ff', .93); } empurrarEmVolta(260, .6, '#dff0ff'); return; }
@@ -198,7 +198,7 @@ function montar() {
     if (fonte) { const a = Math.atan2(J.y - fonte.y, J.x - fonte.x); M.mover(J, Math.cos(a) * 14, Math.sin(a) * 14, J.r); }
     if (J.hp <= 0 && J.asa && (A.luta ? !A.luta.asa : !(J.asaT > 0))) A.miticas.renascer(); // 9.20 Asa de Pírea
     if (J.hp <= 0 && J.fenix && !(J.fenixT > 0)) renascerFenix();
-    if (J.hp <= 0 && J.cs.fenix && !(J.csFenixT > 0)) { const t = J.fenixT; renascerFenix(); J.fenixT = t; J.csFenixT = 240; J.hp = Math.round(J.maxHp * .5); for (const k in A.mag.cds) A.mag.cds[k] = 0; }
+    if (J.hp <= 0 && J.cs.fenix && !(J.csFenixT > 0)) { const t = J.fenixT; renascerFenix(); J.fenixT = t; J.csFenixT = window.FA_CEU.v('fenix', 'volta', J.cs.fenix); J.hp = Math.round(J.maxHp * window.FA_CEU.v('fenix', 'vida', J.cs.fenix)); for (const k in A.mag.cds) A.mag.cds[k] = 0; }
     if (J.hp > 0 && J.fonte && !(J.fonteT > 0) && J.hp < J.maxHp * .3) ondaDaFonte();
     if (J.hp <= 0) morrer();
   };
@@ -256,7 +256,7 @@ function montar() {
       return;
     }
     matouBase(e); A.ess.aoMatar(e); A.equip.aoMatar(e); if (A.abertura.aoMatar(e)) A.equip.soltar(e.x, e.y, criarItem({ nv: e.nv, rar: 1, elementos: SAVE.grim.elementos }));
-    const g = SAVE.grim; A.efeitosDoAbate(e); { const id = e.il && e.il.reg.id, R = SAVE.abatesReg || (SAVE.abatesReg = {}); if (id) R[id] = (R[id] || 0) + 1; } A.cacadas.aoMatar(e); A.best.aoMatar(e); A.jornadas.aoMatar(e); A.licoes.aoMatar(e); A.cidade.favores.conferir();
+    const g = SAVE.grim; A.efeitosDoAbate(e); { const id = e.il && e.il.reg.id, R = SAVE.abatesReg || (SAVE.abatesReg = {}); if (id) R[id] = (R[id] || 0) + 1; } A.cacadas.aoMatar(e); A.best.aoMatar(e); if (e.def.mini && !e.def.chefe) { window.FA_CEU.dar(ESSENCIA.mini); E.txt(e.x, e.y - 70, '+' + ESSENCIA.mini + ' essência', '#d9a8ff', 15, 1, true); } A.jornadas.aoMatar(e); A.licoes.aoMatar(e); A.cidade.favores.conferir();
     if (e.tipo === 'ventania' && !g.elementos.includes('vento')) { g.elementos.push('vento'); anunciar('Elemento aprendido: Vento', 'o Arquidiabrete Ventania se desfez num redemoinho. G para usar no Círculo.', ELEMENTOS.vento.cor); gravar(); }
     if (e.tipo === 'britador' && !g.elementos.includes('terra')) { g.elementos.push('terra'); anunciar('Elemento aprendido: Terra', 'o núcleo do Golem Britador ainda pulsa. G para usar no Círculo.', ELEMENTOS.terra.cor); gravar(); }
     if (e.tipo === 'fervura' && !g.elementos.includes('agua')) { g.elementos.push('agua'); anunciar('Elemento aprendido: Água', 'a Fonte Cativa está livre e agradece. G para usar no Círculo.', ELEMENTOS.agua.cor); gravar(); }
@@ -336,6 +336,8 @@ function chamarChefe(il, ar) {
   const J = A.J, a = Math.atan2(J.y - ar.y, J.x - ar.x); J.x = ar.x + Math.cos(a) * 190; J.y = ar.y + Math.sin(a) * 160;
   anunciar(ar.nome, 'a arena se fechou. Só sai quem vencer.', ar.cor || '#ffd970'); E.sfx('boss', 0); E.addShake(10);
 }
+/* [Ajustável] 9.31: a essência que a Aventura dá para o Santuário, além do prêmio da primeira vitória (ceu.js) */
+const ESSENCIA = { chefe: 5, mini: 1 }; // pouca de propósito: cada estrela do Santuário vale muito
 function venceuChefe(e) {
   if (!A.luta || A.luta.e !== e) return;
   if (e.tipo === 'reflexoFinal') { A.ess.fim(); A.final.venceu(); return; }
@@ -344,7 +346,7 @@ function venceuChefe(e) {
     L.ar.estado = 'espera'; L.ar.espera = 90; A.luta = null; A.ess.fim(); A.J.ouro += 150; anunciar(L.ar.nome + ' caiu!', 'você ajudou um amigo. Na sua história, essa luta ainda vai chegar.', '#8ff0e0'); gravar(); return; }
   L.ar.estado = 'espera'; L.ar.espera = 90; A.luta = null; SAVE.chefes[B.id] = (SAVE.chefes[B.id] || 0) + 1;
   const p = A.M.pontes.find(q => q.a === L.il);
-  if (primeira) A.ess.aoVencer(B.id); else A.ess.fim();
+  if (primeira) A.ess.aoVencer(B.id); else { A.ess.fim(); window.FA_CEU.dar(ESSENCIA.chefe); A.hud.aviso('+' + ESSENCIA.chefe + ' de essência para o Santuário', '#d9a8ff'); } // 9.31: repetir chefes rende essência
   essenciaDosChefes();
   if (primeira) { A.J.ouro += 300; A.hud.aviso('+300 de ouro', '#ffd970');
     if (p && !p.b.reg.pronta) anunciar(L.ar.nome + ' caiu!', p.b.reg.nome + ' desperta numa próxima versão.', '#c9a8ff');
