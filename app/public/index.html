@@ -915,7 +915,7 @@ details.menuExtra{display:none}
 (()=>{
 'use strict';
 const BAL_NOVA_SHATTER=45,BAL_SPROUT_HEAL=.015;   // 6.8.4: valores escolhidos nos testes (veja BALANCEAMENTO-6.8.4.md)
-const GAME_VER='9.32.0',GAME_VER_NAME='9.32.0 — O Ritual da Fenda';
+const GAME_VER='9.32.1',GAME_VER_NAME='9.32.1 — Seu personagem no Santuário';
 /* ================= CORE ================= */
 const cv=document.getElementById('c');let ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
@@ -6023,19 +6023,25 @@ function refreshMenu(){if($('radioSub'))$('radioSub').textContent=(SAVE.set.stat
 let mageBackTo='menu';
 function openMages(){
   const deck=$('mageDeck');deck.innerHTML='';deck.className='mg705';{const n=Object.keys(MAGES).length,w={5:'Cinco',6:'Seis',7:'Sete',8:'Oito',9:'Nove',10:'Dez'}[n]||n;const ey=$('mageEye');if(ey)ey.textContent=w+' tradições'}
-  Object.values(MAGES).forEach(m=>{const b=document.createElement('button');b.type='button';b.className='mcard'+(SAVE.mage===m.id?' active':'');b.style.setProperty('--mc',m.col);b.setAttribute('aria-label','Selecionar '+m.name+', '+m.title);
+  const heroi=mageBackTo==='shop'&&window.ADV&&ADV.heroi&&ADV.heroi(),noHeroi=!!(heroi&&SAVE.sanHeroi!==0);/* 9.32: o seu personagem da Aventura também aparece no Santuário */
+  if(heroi){const b=document.createElement('button');b.type='button';b.className='mcard'+(noHeroi?' active':'');b.style.setProperty('--mc',heroi.vis.col);b.setAttribute('aria-label','Selecionar o seu personagem, '+heroi.nome);
+    b.innerHTML=`<span class="mtag">ESCOLHIDO</span><canvas width="110" height="110"></canvas><b>${String(heroi.nome).replace(/[<>&"]/g,"")}</b><small>Seu personagem</small><small style="color:#ffd970;letter-spacing:0">Nível ${heroi.nv}${heroi.rei?' · Rei da Magia':''}</small>`;
+    try{ADV.retrato(b.querySelector('canvas'),110,110,.4)(0)}catch(e){}
+    b.addEventListener('click',()=>{if(SAVE.sanHeroi===0){SAVE.sanHeroi=1;persist();try{sfx('click',0)}catch(e){}deck.querySelectorAll('.mcard').forEach(x=>x.classList.toggle('active',x===b))}else openShop(shopFrom)});deck.appendChild(b)}
+  Object.values(MAGES).forEach(m=>{const b=document.createElement('button');b.type='button';b.className='mcard'+(SAVE.mage===m.id&&!noHeroi?' active':'');b.style.setProperty('--mc',m.col);b.setAttribute('aria-label','Selecionar '+m.name+', '+m.title);
     const mq=masteryOf(m.id);b.innerHTML=`<span class="mtag">ESCOLHIDO</span><span class="minfo" role="button" tabindex="0" aria-label="Ver poderes de ${m.name}">!</span><canvas width="110" height="110"></canvas><b>${m.name}</b><small>${m.title}</small>${mq.lvl?`<small style="color:#ffd970;letter-spacing:0">✦ Maestria ${mq.lvl}</small>`:''}`;
     grimPortrait(b.querySelector('canvas'),'mage',m.id,false);
     const inf=b.querySelector('.minfo');inf.addEventListener('click',ev=>{ev.stopPropagation();try{sfx('click',0)}catch(e){}mageInfoOpen(m.id)});inf.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();mageInfoOpen(m.id)}});
-    b.addEventListener('click',()=>{if(SAVE.mage!==m.id){SAVE.mage=m.id;persist();try{sfx('click',0)}catch(e){}if(P)P.mage=m;deck.querySelectorAll('.mcard').forEach(x=>x.classList.toggle('active',x===b))}else{if(mageBackTo==='shop')openShop(shopFrom);else{show('menu');refreshMenu()}}});
+    b.addEventListener('click',()=>{if(heroi&&SAVE.sanHeroi!==0&&SAVE.mage===m.id){SAVE.sanHeroi=0;persist();try{sfx('click',0)}catch(e){}deck.querySelectorAll('.mcard').forEach(x=>x.classList.toggle('active',x===b));return}if(SAVE.mage!==m.id){SAVE.mage=m.id;if(heroi)SAVE.sanHeroi=0;persist();try{sfx('click',0)}catch(e){}if(P)P.mage=m;deck.querySelectorAll('.mcard').forEach(x=>x.classList.toggle('active',x===b))}else{if(mageBackTo==='shop')openShop(shopFrom);else{show('menu');refreshMenu()}}});
     deck.appendChild(b)});
   show('mages');
 }
 function sanctuaryTab(which){const on=which==='profile';$('sanProfilePanel').hidden=!on;$('sanTabProfile').setAttribute('aria-expanded',String(on));if(on){renderMastery();$('sanProfilePanel').scrollTop=0;$('sanProfileClose').focus({preventScroll:true})}}
-function refreshSanctuaryMage(){const mg=MAGES[SAVE.mage]||MAGES.ignis;const el=$('shop');el.style.setProperty('--heroColor',mg.col);el.style.setProperty('--heroHighlight',mg.robe);el.style.setProperty('--heroShade',mg.robe2);$('sanMageName').textContent=mg.name;{const c=$('sanHero');if(c){GRIM.sanId=SAVE.mage;const id=SAVE.mage;let nf=0;(function loop(){if(GRIM.sanId!==id||(nf++>40&&$('shop').hidden)||!document.body.contains(c))return;const oT=T;try{T=performance.now()/1000;grimPortrait(c,'mage',id,false)}finally{T=oT}requestAnimationFrame(loop)})()}}$('sanMageDesc').textContent=mg.title;$('sanProfileTitle').textContent=mg.name+' · '+mg.title;$('sanProfileText').textContent=mg.desc+' '+mg.passive}
+function sanHeroi(){const h=window.ADV&&ADV.heroi&&ADV.heroi();return h&&SAVE.sanHeroi!==0?h:null}
+function refreshSanctuaryMage(){const h=sanHeroi();if(h){const el=$('shop');el.style.setProperty('--heroColor',h.vis.col);el.style.setProperty('--heroHighlight',h.vis.robe);el.style.setProperty('--heroShade',h.vis.robe2);GRIM.sanId=null;$('sanMageName').textContent=h.nome;$('sanMageDesc').textContent='Nível '+h.nv+(h.rei?' · Rei da Magia':'')+' · o seu personagem';$('sanProfileTitle').textContent=h.nome;$('sanProfileText').textContent='As constelações ligadas aqui valem na Aventura e no Ritual da Fenda.';return}const mg=MAGES[SAVE.mage]||MAGES.ignis;const el=$('shop');el.style.setProperty('--heroColor',mg.col);el.style.setProperty('--heroHighlight',mg.robe);el.style.setProperty('--heroShade',mg.robe2);$('sanMageName').textContent=mg.name;{const c=$('sanHero');if(c){GRIM.sanId=SAVE.mage;const id=SAVE.mage;let nf=0;(function loop(){if(GRIM.sanId!==id||(nf++>40&&$('shop').hidden)||!document.body.contains(c))return;const oT=T;try{T=performance.now()/1000;grimPortrait(c,'mage',id,false)}finally{T=oT}requestAnimationFrame(loop)})()}}$('sanMageDesc').textContent=mg.title;$('sanProfileTitle').textContent=mg.name+' · '+mg.title;$('sanProfileText').textContent=mg.desc+' '+mg.passive}
 function openShop(from){shopFrom=from;sanctuaryTab('upgrade');refreshSanctuaryMage();renderShop();show('shop')}
 function closeShop(){if(ceuTela)ceuTela.fechar();show(shopFrom);refreshMenu()}
-let ceuTela=null;function renderShop(){if(!ceuTela)ceuTela=FA_CEU.montar($('sanUpgradePanel'),{cor:()=>(MAGES[SAVE.mage]||MAGES.ignis).col,manto:()=>(MAGES[SAVE.mage]||MAGES.ignis).robe2});else ceuTela.mostrar()}
+let ceuTela=null;function renderShop(){if(!ceuTela)ceuTela=FA_CEU.montar($('sanUpgradePanel'),{cor:()=>{const h=sanHeroi();return h?h.vis.col:(MAGES[SAVE.mage]||MAGES.ignis).col},manto:()=>{const h=sanHeroi();return h?h.vis.robe2:(MAGES[SAVE.mage]||MAGES.ignis).robe2}});else ceuTela.mostrar()}
 function codexLegacy(){
   const cs=COMBOS.map(c=>`<li class="${SAVE.combos[c.id]?'got':''}"><b style="color:${c.col}">${c.name}${c.team?' · time':''}</b><span><b>Como ativar:</b> ${c.how}. <b>Resultado:</b> ${c.eff}.${SAVE.combos[c.id]?' · Descoberto!':''}</span></li>`).join('');
   const SN={basic:'Clique',q:'Q',e:'E',r:'R',c:'C',blink:'Espaço',ult:'F'};

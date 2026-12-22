@@ -41,6 +41,7 @@ import { ELEMENTOS, FORMAS, ESPACOS, formaCabe, RUNAS, RUNAS_DO_BREJO, contar, d
 import { SECRETAS, desenharCaco } from './secretas.js';
 import { criarPersonagens, lerVaga, gravarVaga, vagaAtiva, ativar, saveNovo, nomeDeSave } from './personagens.js';
 import { visualDe } from './aparencia.js';
+import { desenharBoneco } from './boneco.js';
 import { criarCoop } from './coop.js';
 import { criarMiticas } from './miticas.js';
 import { criarAmigos } from './amigos.js';
@@ -617,6 +618,9 @@ window.ADV = {
   frame,
   get A() { return A; }, // para testes
   save: () => SAVE,
+  /* 9.32: o personagem da Aventura no Santuário do menu */
+  heroi: () => (fechado || !SAVE || !SAVE.quem || !lerVaga(VAGA)) ? null : { nome: nomeDeSave(SAVE), nv: SAVE.nv || 1, rei: !!SAVE.rei, vis: visualDe(SAVE.quem) },
+  retrato(cv, w, h, S) { const g = cv.getContext('2d'), r = 2, eq = SAVE.equip || {}; cv.width = w * r; cv.height = h * r; return t => { g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); desenharBoneco(g, w / 2, h - 12, S, { mage: visualDe(SAVE.quem) }, eq, t); }; },
 };
 { const av = document.getElementById('advB'); if (av && !document.getElementById('cidB')) { const b = document.createElement('button'); b.id = 'cidB'; b.innerHTML = 'Cidade Arcana<small>A sua casa na Aventura</small>'; b.onclick = () => window.ADV.start(true); av.after(b); } }
 rotulo();
