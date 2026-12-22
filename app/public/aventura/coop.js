@@ -32,7 +32,7 @@ export function criarCoop(A, SAVE, o) {
   const J = A.J, Q = { rede, sala: '', dono: false, seg: false }, P = new Map(); let lgT = 0, lgS = '[]', t20 = 0, ev = [], perfilT = 0, perfilS = '', luta = null, semLuta = 0, levanta = 0, alvoResgate = null, golpe0 = null, quieto = 0;
   const reg = () => A.reg ? A.reg.id : '';
   /* ocupado: numa cena, na barca, nas Fendas, no espelho ou no duelo final. Os outros seguem sem esperar */
-  const ocupado = () => E.state !== 'adv' || !!(A.cena.atual || A.trav.on || (A.baias && A.baias.on) || A.fendas.on || A.cidade.espelho.on || A.rivais.length || (A.abertura.on && A.abertura.on()) || (A.luta && A.luta.e.tipo === 'reflexoFinal'));
+  const ocupado = () => E.state !== 'adv' || !!(A.cena.atual || A.trav.on || (A.baias && A.baias.on) || A.fendas.on || A.ritual?.on || A.cidade.espelho.on || A.rivais.length || (A.abertura.on && A.abertura.on()) || (A.luta && A.luta.e.tipo === 'reflexoFinal'));
   const fresco = R => R.perfil && performance.now() - R.visto < 3000, aqui = R => fresco(R) && !R.st.oc && R.st.r === reg() && reg();
   const amigos = () => aquiL; let aquiL = [];
   const G = { amigos, eu: () => rede.eu, reg, ocupado, jaVenceu: id => !!SAVE.chefes[id] }, N = criarMundoJunto(A, G); Q.mundo = N;

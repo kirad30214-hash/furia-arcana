@@ -250,7 +250,7 @@ function montar() {
   const matouBase = J.matou;
   J.matou = (e) => {
     // Ajudar em região adiantada rende XP e moedas, sem consumir a primeira vitória pessoal.
-    if (e.il && !A.coop.alcancou(e.il.reg.id) && !A.fendas.on && !A.cidade.espelho.on) {
+    if (e.il && !A.coop.alcancou(e.il.reg.id) && !A.fendas.on && !A.ritual?.on && !A.cidade.espelho.on) {
       matouBase(e); A.efeitosDoAbate(e);
       if (e.def.chefe) venceuChefe(e);
       return;
@@ -381,6 +381,7 @@ function morrer(definitiva = false) {
   if (A.cidade.espelho.on) { A.cidade.espelho.fim('caiu'); return; } // no treino ninguém cai de verdade
   if (A.memoria.on) { A.memoria.caiu(); return; } // numa memória também não
   if (A.fendas.on) { A.fendas.fim('caiu'); return; }
+  if (A.ritual && A.ritual.on) { A.ritual.fim('caiu'); return; }
   if (!definitiva && A.coop.cair()) return; // um amigo ainda pode levantar você
   const J = A.J; soltarTeclas(); A.mag.eco.length = 0; A.foice.parar(); A.mont.descer(); A.ess.fim(); A.cata.largar(); J.hp = 0; J.caido = false; J.morto = 4; J.vx = J.vy = 0;
   A.prog.aoCair(); perdeuLuta(); gravar();
@@ -524,7 +525,7 @@ function pausar(on) {
 }
 function sair() {
   A?.guia?.fechar();
-  if (A) { A.cidade.espelho.fim('saiu', true); A.fendas.fim('saiu', true); }
+  if (A) { A.cidade.espelho.fim('saiu', true); A.fendas.fim('saiu', true); A.ritual?.fim('saiu', true); }
   gravar(); pausado = false; if (A) { A.mag.cancelar(); A.cata.largar(); A.hud.esconder(); A.prog.fechar(); A.circ.fechar(); A.circ.loja.fechar(); A.viagem.fechar(); A.forja.fechar(); A.best?.fechar(); A.cidade.fechar(); }
   if (A) A.nova = null; E.state = 'menu'; E.cleanRun(); E.cv.classList.remove('play'); E.show('menu'); E.refreshMenu(); rotulo();
 }
@@ -551,11 +552,13 @@ addEventListener('keydown', ev => {
   if (A.nova && !pausado) { if (A.nova.t > .8 && A.nova.t < 2.5 && (k === 'escape' || k === ' ' || k === 'enter')) A.nova.t = 2.5; return; }
   if (k === 'tab') { if (!pausado) { A.mapa.aberto = true; A.guia.marcar('mapa'); } return; }
   if (ev.repeat && 'citgpl'.includes(k)) return; // segurar a tecla não abre de novo o que acabou de fechar
+  if (!pausado && !ev.repeat && A.ritual?.on && A.J.morto <= 0 && A.ritual.recusa(/^(?:Digit|Numpad)1$/.test(ev.code) ? '1' : k)) return; // 9.32: o que não atravessa a Fenda
   if (k === 'c' && !pausado) { A.prog.abrir('attr'); soltarTeclas(); return; }
   if (k === 'i' && !pausado) { A.prog.abrir('equip'); soltarTeclas(); return; }
   if (k === 't' && !pausado && A.cidade.espelho.on) { A.cidade.espelho.fim('saiu'); return; }
   if (k === 't' && !pausado && A.memoria.on) { A.memoria.sair(); return; }
   if (k === 't' && !pausado && A.fendas.on) { A.fendas.fim('saiu'); return; }
+  if (k === 't' && !pausado && A.ritual?.on) { A.ritual.fim('saiu'); return; }
   if (k === 't' && !pausado) { const s = santuarioPerto(); if (!A.luta && !A.trav.on && s && s.ativo && A.J.morto <= 0 && A.viagem.pode()) { A.viagem.abrir(s); soltarTeclas(); } return; }
   if (k === 'k' && !pausado) { A.maes.abrir(); return; }
   if (k === 'l' && !pausado) { A.best.abrir(); soltarTeclas(); return; }

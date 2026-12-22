@@ -20,7 +20,7 @@ const TINTA = '#120a1e';
 const PISOS = {
   brejo: ['#55703a', '#3f5530', '#86a454'], bosque: ['#36564e', '#27403a', '#6a9a88'], ruinas: ['#8a5a3c', '#6a422c', '#bf8a5c'],
   pedreira: ['#7a6a5a', '#5c4f44', '#ad9880'], cinzas: ['#4a4046', '#352e33', '#c0623a'], cemiterio: ['#5a6670', '#3f4a56', '#94a2a8'],
-  bastiao: ['#7d8796', '#5f6977', '#b4bcc8'], cripta: ['#3a2a5c', '#2a1d44', '#8a6ac0'], fenda: ['#3a2450', '#24163a', '#a872f8'], trono: ['#5a3a2a', '#3e281c', '#d8a050'],
+  bastiao: ['#7d8796', '#5f6977', '#b4bcc8'], cripta: ['#3a2a5c', '#2a1d44', '#8a6ac0'], fenda: ['#3a2450', '#24163a', '#a872f8'], trono: ['#5a3a2a', '#3e281c', '#d8a050'], ritual: ['#2e2040', '#1c1328', '#c9a0ff'],
 };
 
 /* Cripta, Fenda e Trono: as arenas delas são desenhadas na hora; aqui vai uma versão grande de cada uma */
@@ -40,6 +40,16 @@ const TEMAS = {
     for (const [k, cor] of [[.5, '#6a2f86'], [.44, '#2f6f9a'], [.34, '#4c2a8c'], [.2, '#0a0516']]) { disco(c, R * k, TINTA); disco(c, R * k - 8, cor); }
     c.fillStyle = '#eadfc8'; c.beginPath(); c.arc(-R * .06, -R * .07, R * .035, 0, TAU); c.fill();
     aro(c, R - 4, 16, '#140a2c'); aro(c, R, 5, '#6ff0e6');
+  },
+  ritual(c, R, Tm) { // 9.32: o chão do Ritual da Fenda. Lajes partidas, o círculo de sete pontas e as rachaduras do Avesso
+    disco(c, R, TINTA); disco(c, R - 10, '#3a2a52');
+    const r = rng(932); for (let i = 0; i < 160; i++) { const a = r() * TAU, d = Math.sqrt(r()) * (R - 50), w = r.range(60, 120), h = w * r.range(.5, .8); c.save(); c.translate(Math.cos(a) * d, Math.sin(a) * d); c.rotate(r.range(-.5, .5)); c.fillStyle = r() < .5 ? '#4a3866' : '#2c2042'; c.fillRect(-w / 2, -h / 2, w, h); c.lineWidth = 4; c.strokeStyle = TINTA; c.strokeRect(-w / 2, -h / 2, w, h); c.restore(); }
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    for (let i = 0; i < 9; i++) { const a0 = i / 9 * TAU + r() * .3; let x = Math.cos(a0) * R * .22, y = Math.sin(a0) * R * .22; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 6; k++) { const a = a0 + r.range(-.35, .35), L = R * .13; x += Math.cos(a) * L; y += Math.sin(a) * L; c.lineTo(x, y); } c.lineWidth = 16; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 6; c.strokeStyle = '#9a5af0'; c.stroke(); }
+    for (const [k, w] of [[.95, 12], [.89, 5], [.58, 9], [.3, 6]]) { aro(c, R * k, w + 7, TINTA); aro(c, R * k, w, k > .8 ? '#c9a0ff' : '#ff9a6b'); }
+    c.beginPath(); for (let i = 0; i <= 7; i++) { const a = -Math.PI / 2 + i * 3 / 7 * TAU + Tm * .02; c.lineTo(Math.cos(a) * R * .86, Math.sin(a) * R * .86); } c.lineWidth = 20; c.strokeStyle = TINTA; c.stroke(); c.lineWidth = 9; c.strokeStyle = '#e89ac8'; c.stroke();
+    disco(c, R * .16, TINTA); disco(c, R * .16 - 8, '#140a26'); disco(c, R * .07, '#c9a0ff');
+    c.fillStyle = '#eadfc8'; c.font = 'bold 44px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; for (let i = 0; i < 44; i++) { const a = i / 44 * TAU - Tm * .025; c.save(); c.translate(Math.cos(a) * R * .92, Math.sin(a) * R * .92); c.rotate(a + Math.PI / 2); c.fillText('ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃ'[(i * 5) % 12], 0, 0); c.restore(); }
   },
   trono(c, R) { // a garganta: anéis de dentes que descem para o escuro
     disco(c, R, '#2a0d17');
@@ -102,7 +112,7 @@ export function criarArena(A) {
   Q.soltar = () => { Q.externo = false; if (Q.ar) voltar(); };
 
   const chefeDe = ar => A.inim.lista.some(e => e.arena === ar && e.def.chefe && !e.dead);
-  const outraCoisa = () => (A.fendas && A.fendas.on) || (A.cidade && A.cidade.espelho && A.cidade.espelho.on) || (A.memoria && A.memoria.on);
+  const outraCoisa = () => (A.fendas && A.fendas.on) || (A.ritual && A.ritual.on) || (A.cidade && A.cidade.espelho && A.cidade.espelho.on) || (A.memoria && A.memoria.on);
 
   Q.update = dt => {
     Q.flash = Math.max(0, Q.flash - dt * 1.6);
@@ -126,11 +136,11 @@ export function criarArena(A) {
   /* ---------- desenho: penhasco, chão entalhado, pedras na beira ---------- */
   Q.desenhar = (c, Tm, view) => {
     const q = Q.ilha; if (!q || !q.onScreen(view)) return;
-    const [piso, pisoS, linha] = PISOS[q.reg.id] || PISOS.brejo, R = Q.ar.r, cx = q.cx, cy = q.cy;
+    const [piso, pisoS, linha] = PISOS[Q.ar.tema || q.reg.id] || PISOS.brejo, R = Q.ar.r, cx = q.cx, cy = q.cy;
     q.drawCliff(c, q.bio.pal);
     q.path(c); c.fillStyle = pisoS; c.fill(); c.lineWidth = 8; c.strokeStyle = TINTA; c.stroke();
-    if (q.chao) c.drawImage(q.chao.c, cx + q.chao.x, cy + q.chao.y, q.chao.w, q.chao.h);
-    else if (TEMAS[q.reg.id]) { c.save(); c.translate(cx, cy); c.scale(1, .9); TEMAS[q.reg.id](c, R, Tm); c.restore(); }
+    if (q.chao && !Q.ar.tema) c.drawImage(q.chao.c, cx + q.chao.x, cy + q.chao.y, q.chao.w, q.chao.h);
+    else if (TEMAS[Q.ar.tema || q.reg.id]) { c.save(); c.translate(cx, cy); c.scale(1, .9); TEMAS[Q.ar.tema || q.reg.id](c, R, Tm); c.restore(); }
     else { c.save(); c.translate(cx, cy); c.fillStyle = piso; c.beginPath(); c.ellipse(0, 0, R, R * .9, 0, 0, TAU); c.fill();
     // lajes
     for (const l of q.lajes) { c.save(); c.translate(l.x, l.y); c.rotate(l.a); c.fillStyle = pisoS; c.beginPath(); c.roundRect(-l.w / 2, -l.h / 2, l.w, l.h, 6); c.fill(); c.lineWidth = 2; c.strokeStyle = TINTA; c.stroke(); c.restore(); }

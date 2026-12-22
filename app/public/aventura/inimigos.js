@@ -17,6 +17,7 @@ import { TIPOS_CORRUPTORES, grupoCorruptores, IA_CORRUPTORES, IMPACTOS_CORRUPTOR
 import { pedraForma } from './brutos-arte.js';
 import { TIPOS_DESPERTOS, IA_DESPERTOS } from './despertos.js';
 import { TIPOS_MARCAS, IA_MARCAS, marcaTick, marcaDefesa, marcasChao, marcasAlto } from './marcas.js';
+import { TIPOS_RITUAL, IA_RITUAL, ritualChao } from './ritual-chefes.js';
 
 /* hp/dmg/xp são multiplicadores sobre a curva por nível.
    sem 'ia' = família que pula (gosmas); com 'ia' = espíritos que flutuam. */
@@ -37,8 +38,8 @@ export const TIPOS = {
   boneco: { nome: 'Boneco de treino', base: 'custom', desenho: true, col: '#f0d08a', r: 20, hp: 1, dmg: 0, xp: 0, ia: 'boneco', propria: true, semPremio: true, aggro: 1 },
   trovejante: { nome: 'Fátuo Trovejante', base: 'wisp', desenho: desenharFatuo, col: '#9fe8ff', r: 34, hp: 12, dmg: 1.7, xp: 15, mini: true, elite: true, ia: 'trovejante', vel: 125, faixa: [240, 380], aggro: 480 },
 };
-Object.assign(TIPOS, TIPOS_DIABRETES, TIPOS_BRUTOS, TIPOS_IGNEOS, TIPOS_ESPECTROS, TIPOS_GUARDIOES, TIPOS_INVOCADORES, TIPOS_CORRUPTORES, TIPOS_VORAZES, TIPOS_REFLEXO, TIPOS_MARCAS, TIPOS_DESPERTOS);
-const IAS = { boneco: (e, dt) => { const k = Math.min(1, dt * 5); e.x = lerp(e.x, e.hx, k); e.y = lerp(e.y, e.hy, k); e.h = 0; }, ...IA_DIABRETES, ...IA_BRUTOS, ...IA_IGNEOS, ...IA_ESPECTROS, ...IA_GUARDIOES, ...IA_INVOCADORES, ...IA_CORRUPTORES, ...IA_VORAZES, ...IA_REFLEXO, ...IA_MARCAS, ...IA_DESPERTOS }, IMPACTO = { ...IMPACTOS, ...IMPACTOS_BRUTOS, ...IMPACTOS_IGNEOS, ...IMPACTOS_ESPECTROS, ...IMPACTOS_GUARDIOES, ...IMPACTOS_INVOCADORES, ...IMPACTOS_CORRUPTORES, ...IMPACTOS_VORAZES };
+Object.assign(TIPOS, TIPOS_DIABRETES, TIPOS_BRUTOS, TIPOS_IGNEOS, TIPOS_ESPECTROS, TIPOS_GUARDIOES, TIPOS_INVOCADORES, TIPOS_CORRUPTORES, TIPOS_VORAZES, TIPOS_REFLEXO, TIPOS_MARCAS, TIPOS_DESPERTOS, TIPOS_RITUAL);
+const IAS = { boneco: (e, dt) => { const k = Math.min(1, dt * 5); e.x = lerp(e.x, e.hx, k); e.y = lerp(e.y, e.hy, k); e.h = 0; }, ...IA_DIABRETES, ...IA_BRUTOS, ...IA_IGNEOS, ...IA_ESPECTROS, ...IA_GUARDIOES, ...IA_INVOCADORES, ...IA_CORRUPTORES, ...IA_VORAZES, ...IA_REFLEXO, ...IA_MARCAS, ...IA_RITUAL, ...IA_DESPERTOS }, IMPACTO = { ...IMPACTOS, ...IMPACTOS_BRUTOS, ...IMPACTOS_IGNEOS, ...IMPACTOS_ESPECTROS, ...IMPACTOS_GUARDIOES, ...IMPACTOS_INVOCADORES, ...IMPACTOS_CORRUPTORES, ...IMPACTOS_VORAZES };
 /* vida e dano por nível. Até o 25 crescem em porcentagem fixa. Dali em diante o jogador não acompanhava mais
    (no 35 eram 80 disparos por inimigo, no 60 um golpe matava), então passam a seguir o poder e a vida dele:
    pw = poder de quem gasta metade dos pontos em Poder; vd = vida sem pontos em Vida (a mesma conta de jogador.js) */
@@ -463,7 +464,7 @@ export function criarInimigos(mundo) {
       c.fillStyle = `rgba(${dentro},${.08 + .17 * k})`; c.beginPath(); c.ellipse(a.x, a.y, a.r, a.r * .75, 0, 0, TAU); c.fill();
       c.strokeStyle = `rgba(${fora},.82)`; c.lineWidth = 2; c.beginPath(); c.ellipse(a.x, a.y, a.r * k, a.r * k * .75, 0, 0, TAU); c.stroke();
       c.globalAlpha = .5; c.beginPath(); c.ellipse(a.x, a.y, a.r, a.r * .75, 0, 0, TAU); c.stroke(); c.globalAlpha = 1; }
-    perigosChao(S, c, Tm); brutosChao(S, c, Tm); igneosChao(S, c, Tm); espectrosChao(S, c, Tm); guardioesChao(S, c, Tm); invocadoresChao(S, c, Tm); corruptoresChao(S, c, Tm); vorazesChao(S, c, Tm); marcasChao(S, c, Tm);
+    perigosChao(S, c, Tm); brutosChao(S, c, Tm); igneosChao(S, c, Tm); espectrosChao(S, c, Tm); guardioesChao(S, c, Tm); invocadoresChao(S, c, Tm); corruptoresChao(S, c, Tm); vorazesChao(S, c, Tm); marcasChao(S, c, Tm); ritualChao(S, c, Tm);
   };
   S.desenhar = (c, e, J, Tm) => {
     if (e.modo === 'some') return;
@@ -480,10 +481,10 @@ export function criarInimigos(mundo) {
     if (e.tipo === 'trovejante') faiscasTrovao(c, e, Tm);
     if (e.carga > 0) cargaForma(c, e.x, e.y - e.h - e.r * .1, 1 - e.carga / .5, e.def.col, Tm);
     // nível (verde = fácil, amarelo = parecido, vermelho = perigoso) e nome dos mini-chefes
-    const dn = e.nv - J.nv, col = dn >= 3 ? '#ff6b6b' : dn >= 1 ? '#ffd970' : dn <= -4 ? '#9a96a8' : '#9be86f';
+    const dn = (e.rotNv || e.nv) - J.nv, col = dn >= 3 ? '#ff6b6b' : dn >= 1 ? '#ffd970' : dn <= -4 ? '#9a96a8' : '#9be86f';
     const show = !e.estatua && !e.def.semRotulo && (e.aggro || e.hp < e.maxHp || e.def.mini || dist(e.x, e.y, J.x, J.y) < 260);
     if (show) { const y = e.y - e.h - e.r * (e.def.alt || (e.def.ia ? 1.6 : 1)) - (e.hp < e.maxHp ? 20 : 10); c.font = `800 ${e.def.mini ? 19 : 16}px Grenze, serif`; c.textAlign = 'center'; c.textBaseline = 'bottom';
-      const s = (e.def.mini && !e.aggro ? e.def.nome + ' · ' : '') + (e.desperto ? 'Desperto · ' : '') + (e.def.chefe && e.aggro ? '' : 'Nv ' + e.nv); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = '#120a1e'; c.strokeText(s, e.x, y); c.fillStyle = e.desperto ? '#dffaff' : e.def.mini ? '#ffd970' : col; c.fillText(s, e.x, y);
+      const s = (e.def.mini && !e.aggro ? e.def.nome + ' · ' : '') + (e.desperto ? 'Desperto · ' : '') + (e.def.chefe && e.aggro ? '' : 'Nv ' + (e.rotNv || e.nv)); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = '#120a1e'; c.strokeText(s, e.x, y); c.fillStyle = e.desperto ? '#dffaff' : e.def.mini ? '#ffd970' : col; c.fillText(s, e.x, y);
       // A linha âmbar se esvazia enquanto um novo controle não pode entrar.
       if (!e.def.chefe && f?.travaT > 0 && !(f.cong > 0 || f.atord > 0)) {
         const w = e.def.mini ? 46 : 28;

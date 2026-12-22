@@ -20,6 +20,7 @@ import { criarRei } from './rei.js';
 import { MONTARIAS } from './montarias.js';
 import { animarMontaria, desenharViva } from './baias.js';
 import { criarFendas, desenharRasgo, FENDA } from './fendas.js';
+import { criarRitual, desenharFendaMaior } from './ritual.js';
 import { criarBau, desenharBau, BAU } from './bau.js';
 import { criarCacadas, desenharMural, CACA } from './cacadas.js';
 import { estanteBase } from './obj-praca.js';
@@ -160,7 +161,7 @@ function objeto(c, d, Tm, B) {
   else if (d.k === 'pedestal') { const G = window.ADV.A.cidade.galeria, id = REGIOES[d.reg].id, v = on && T.galeria; pedestal(c, d.x, d.y, v ? G.noPedestal(id) : null, v ? G.n(id) : 0); }
   else if (d.k === 'fonte') fonte(c, d.x, d.y, T.n >= 4, Tm);
   else if (d.k === 'espelho') espelho(c, d.x, d.y, T.espelho, Tm);
-  else if (d.k === 'portal') portal(c, d.x, d.y, Tm);
+  else if (d.k === 'portal') { if (salvo().rei) desenharFendaMaior(c, d.x, d.y, Tm); portal(c, d.x, d.y, Tm); }
   else if (d.k === 'trono') tronoDoRei(c, d.x, d.y, T.trono, Tm);
   else if (d.k === 'quadro') quadro(c, d.x, d.y, B.medida);
   else if (d.k === 'rasgo') desenharRasgo(c, d.x, d.y, T.n >= FENDA.abre, Tm, (salvo().fendas || {}).melhor);
@@ -216,9 +217,10 @@ export function criarCidade(A, SAVE, { gravar, anunciar, sair, soltarTeclas, via
   jl.corpo.querySelectorAll('button').forEach(b => { b.onclick = () => { Q.fechar(); sair(); document.getElementById(b.dataset.m).click(); }; });
   Q.espelho = criarEspelho(A, SAVE, il, { gravar, anunciar, soltarTeclas });
   A.bau = Q.bau = criarBau(A, SAVE, { gravar, soltarTeclas }); A.cacadas = Q.cacadas = criarCacadas(A, SAVE, il, { gravar, anunciar, soltarTeclas }); A.fendas = A.hud.fenda = Q.fendas = criarFendas(A, SAVE, il, { gravar, anunciar, soltarTeclas }); Q.favores = criarFavores(A, SAVE, B, { gravar, anunciar });
+  A.ritual = A.hud.ritual = Q.ritual = criarRitual(A, SAVE, il, { gravar, anunciar, soltarTeclas }); Q.ritual.portal = { x: X(noSantuario(174, -650).x), y: Y(noSantuario(174, -650).y) }; Q.ritual.antigo = () => abrirPortal(); // 9.32
   Q.galeria = criarGaleria(A, SAVE, il, Q.espelho, { gravar, soltarTeclas });
   Q.rei = criarRei(A, SAVE, il, { gravar, soltarTeclas, galeria: Q.galeria, festejar: t => { festa = t; confete(60); } });
-  Q.fechar = () => { if (Q.fendas.escolhendo) return; for (const q of [Q.fendas, Q.bau, Q.cacadas]) if (q.aberto) q.fechar(); Q.aberto = false; if (Q.galeria.aberto) Q.galeria.fechar(); if (Q.rei.aberto) Q.rei.fechar(); jl.ov.hidden = true; if (Q.espelho.aberto) Q.espelho.fechar(); if (!jc.ov.hidden) { jc.ov.hidden = true; tela.fechar(); } if (E.state === 'adv') E.cv.classList.add('play'); };
+  Q.fechar = () => { if (Q.fendas.escolhendo || Q.ritual.escolhendo) return; for (const q of [Q.fendas, Q.ritual, Q.bau, Q.cacadas]) if (q.aberto) q.fechar(); Q.aberto = false; if (Q.galeria.aberto) Q.galeria.fechar(); if (Q.rei.aberto) Q.rei.fechar(); jl.ov.hidden = true; if (Q.espelho.aberto) Q.espelho.fechar(); if (!jc.ov.hidden) { jc.ov.hidden = true; tela.fechar(); } if (E.state === 'adv') E.cv.classList.add('play'); };
   const abrirPortal = () => { Q.aberto = true; jl.ov.hidden = false; E.cv.classList.remove('play'); soltarTeclas(); jl.corpo.querySelector('button').focus(); E.sfx('click', 0); };
 
   /* o Céu das Constelações: a mesma tela do Santuário do menu (ceu.js) */
@@ -229,7 +231,7 @@ export function criarCidade(A, SAVE, { gravar, anunciar, sair, soltarTeclas, via
   const LUGARES = [
     { x: SANT.x, y: SANT.y, r: 120, alto: 10, dica: () => 'E · Céu das Constelações', faz: abrirCeu },
     { ...noSantuario(-174, -650), r: 105, alto: 142, dica: () => B.tem.espelho ? 'E · Sala do Espelho' : 'Espelho rachado · vença 1 chefe', faz: () => { if (B.tem.espelho) { Q.espelho.abrir(); E.sfx('crystal', 0); } else aviso('O espelho acorda quando o primeiro chefe cair'); } },
-    { ...noSantuario(174, -650), r: 105, alto: 122, dica: () => 'E · Portal do Ritual', faz: abrirPortal },
+    { ...noSantuario(174, -650), r: 105, alto: 122, dica: () => SAVE.rei ? 'E · O Ritual da Fenda' : 'E · Portal do Ritual', faz: () => { if (SAVE.rei) { Q.ritual.abrir(); E.sfx('rupture', 0); } else abrirPortal(); } },
     { ...noSantuario(0, -700), r: 105, alto: 172, dica: () => B.tem.trono ? 'E · Trono do Rei da Magia' : 'Trono quebrado · vença o seu reflexo', faz: () => { if (!B.tem.trono) { aviso('O trono espera por quem vencer o próprio reflexo'); return; } Q.rei.usar(X(noSantuario(0, -700).x), Y(noSantuario(0, -700).y)); } },
     { x: FENDA.pos.x, y: FENDA.pos.y, r: 115, alto: 150, dica: () => Q.fendas.tem() ? 'E · Fendas sem fim' : 'Rasgo fechado · ' + FENDA.dica, faz: () => { if (Q.fendas.tem()) { Q.fendas.abrir(); E.sfx('rupture', 0); } else aviso('O rasgo se abre quando três chefes caírem'); } },
     { x: BAU.pos.x, y: BAU.pos.y, r: 84, alto: 70, dica: () => 'E · Baú', faz: () => Q.bau.abrir() },
@@ -272,7 +274,7 @@ export function criarCidade(A, SAVE, { gravar, anunciar, sair, soltarTeclas, via
   Q.update = dt => {
     B.festa = festa; if (A.cena.atual && festa > 0) atualizar(B, dt); // na cena da volta o povo também se mexe
     Q.conferir(); if (festa > 0) { festa -= dt; if (A.reg === il.reg && Math.random() < dt * 14) confete(1); }
-    Q.espelho.update(dt); Q.galeria.update(dt); Q.fendas.update(dt); Q.cacadas.update(dt); { const perto = A.reg === il.reg && dist(J.x, J.y, X(BAU.pos.x), Y(BAU.pos.y)) < 84; B.bauAberto = lerp(B.bauAberto || 0, perto ? 1 : 0, Math.min(1, dt * 9)); } if (A.reg === il.reg && antes !== il.reg) chegada(); antes = A.reg;
+    Q.espelho.update(dt); Q.galeria.update(dt); Q.fendas.update(dt); Q.ritual.update(dt); Q.cacadas.update(dt); { const perto = A.reg === il.reg && dist(J.x, J.y, X(BAU.pos.x), Y(BAU.pos.y)) < 84; B.bauAberto = lerp(B.bauAberto || 0, perto ? 1 : 0, Math.min(1, dt * 9)); } if (A.reg === il.reg && antes !== il.reg) chegada(); antes = A.reg;
     if (SAVE.paz && !SAVE.heroi && !A.luta && J.morto <= 0 && !A.hud.anuncio && !A.cena.atual && (espera -= dt) <= 0) { espera = 8; volta(); }
   };
   Q.conferir(); return Q;

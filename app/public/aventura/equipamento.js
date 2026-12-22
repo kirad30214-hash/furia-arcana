@@ -67,7 +67,7 @@ export function criarEquipamento(A, SAVE, gravar) {
   let conta = 0;
   EQ.largar = idx => {
     const it = SAVE.mochila[idx]; if (!it || J.morto > 0) return false;
-    if (A.fendas.on || A.trav.on || (A.cena && A.cena.atual) || (A.cidade.espelho && A.cidade.espelho.on)) { A.hud.aviso('Aqui não dá para largar relíquias', '#ff9a9a'); return false; }
+    if (A.fendas.on || A.ritual?.on || A.trav.on || (A.cena && A.cena.atual) || (A.cidade.espelho && A.cidade.espelho.on)) { A.hud.aviso('Aqui não dá para largar relíquias', '#ff9a9a'); return false; }
     if (SAVE.largadas.length >= LARGADAS_MAX) { A.hud.aviso('Você já tem ' + LARGADAS_MAX + ' relíquias no chão', '#ff9a9a'); return false; }
     const ang = J.face + [0, .75, -.75, 1.5, -1.5][conta % 5], o = { x: J.x + Math.cos(ang) * 82, y: J.y + Math.sin(ang) * 70 }; A.M.empurrar(o, 14); const vh = 230, tv = vh * 2 / 700;
     SAVE.mochila.splice(idx, 1); SAVE.largadas.push(it); EQ.chao.push({ x: J.x, y: J.y, fx: o.x, fy: o.y, it, t: 0, h: 0, vh, vx: (o.x - J.x) / tv, vy: (o.y - J.y) / tv, g: (conta++).toString(36) + (it.id || ''), meu: true }); gravar(); E.sfx('gem', 0); return true;
@@ -136,15 +136,16 @@ export function criarEquipamento(A, SAVE, gravar) {
   EQ.brilhos = (t) => { if (A.cena && A.cena.atual) return; for (const d of EQ.chao) { const R = RARIDADES[d.it.rar]; E.dglow(d.x, d.y - 14, 26 + d.it.rar * 8, R.cor, .5); E.addL(d.x, d.y, 80 + d.it.rar * 40, .4 + d.it.rar * .1); } };
 
   /* ações */
-  EQ.equipar = (idx) => { const it = SAVE.mochila[idx]; if (!it) return; const ant = SAVE.equip[it.slot]; SAVE.equip[it.slot] = it; SAVE.mochila.splice(idx, 1); if (ant) SAVE.mochila.splice(idx, 0, ant); aplicar(); gravar(); E.sfx('relic', 0); };
-  EQ.tirar = (slot) => { const it = SAVE.equip[slot]; if (!it) return; if (SAVE.mochila.length >= MOCHILA_MAX) { A.hud.aviso('Mochila cheia', '#ff9a9a'); return; } delete SAVE.equip[slot]; SAVE.mochila.push(it); aplicar(); gravar(); E.sfx('click', 0); };
+  const naFenda = () => { if (!A.ritual?.on) return false; A.hud.aviso('Na Fenda, só o Caco de Darumi vai com você', '#c9a8ff'); return true; }; // 9.32
+  EQ.equipar = (idx) => { const it = SAVE.mochila[idx]; if (!it || naFenda()) return; const ant = SAVE.equip[it.slot]; SAVE.equip[it.slot] = it; SAVE.mochila.splice(idx, 1); if (ant) SAVE.mochila.splice(idx, 0, ant); aplicar(); gravar(); E.sfx('relic', 0); };
+  EQ.tirar = (slot) => { const it = SAVE.equip[slot]; if (!it || naFenda()) return; if (SAVE.mochila.length >= MOCHILA_MAX) { A.hud.aviso('Mochila cheia', '#ff9a9a'); return; } delete SAVE.equip[slot]; SAVE.mochila.push(it); aplicar(); gravar(); E.sfx('click', 0); };
   EQ.desfazer = (idx) => { const it = SAVE.mochila[idx]; if (!it || it.rar >= 4) return; J.ouro += valorVenda(it); SAVE.mochila.splice(idx, 1); gravar(); E.sfx('gem', 0); };
   EQ.desfazerComuns = () => { let g = 0; SAVE.mochila = SAVE.mochila.filter(it => { if (it.rar === 0) { g += valorVenda(it); return false; } return true; }); J.ouro += g; gravar(); if (g) E.sfx('gem', 0); return g; };
 
   /* 9.21: ordenar a mochila e vestir o melhor de cada encaixe */
   EQ.valor = it => { let a = 0; for (const [k, v] of Object.entries(it.stats)) a += v / STATS[k].base; return a; };
   EQ.ordenar = () => { const ordem = ENCAIXES.map(s => s.id); SAVE.mochila.sort((a, b) => b.rar - a.rar || b.nv - a.nv || ordem.indexOf(a.slot) - ordem.indexOf(b.slot) || EQ.valor(b) - EQ.valor(a)); gravar(); E.sfx('click', 0); };
-  EQ.vestirMelhor = () => { let n = 0; // uma relíquia com efeito próprio (única ou mítica) fica: o efeito não aparece na conta
+  EQ.vestirMelhor = () => { if (naFenda()) return 0; let n = 0; // uma relíquia com efeito próprio (única ou mítica) fica: o efeito não aparece na conta
     for (const s of ENCAIXES) { const eq = SAVE.equip[s.id]; if (eq && eq.unico) continue;
       let bi = -1, bv = eq ? EQ.valor(eq) * 1.05 : -1;
       SAVE.mochila.forEach((it, i) => { if (it.slot === s.id && !it.unico && EQ.valor(it) > bv) { bv = EQ.valor(it); bi = i; } });

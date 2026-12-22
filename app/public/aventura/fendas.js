@@ -73,7 +73,7 @@ export function criarFendas(A, SAVE, il, { gravar, anunciar, soltarTeclas }) {
     A.hud.anuncio = null; A.hud.fila = []; anunciar('Andar ' + p.n + (p.chefe ? ' · ' + ar.nome : ''), p.regras.map(k => REGRAS[k].nome + ': ' + REGRAS[k].faz).join(' · '), p.chefe ? '#ff9a6b' : '#d9b4ff');
   }
   const ajustar = e => { // todo inimigo que nasce aqui dentro já vem com a força do andar
-    if (!F.on || e.slot) return; const k = F.on.n - 1, hp = Math.pow(FENDA.vida, k); e.arena = F.on.ar; e.aggro = true; e.hp *= hp; e.maxHp *= hp; e.dmg *= Math.pow(FENDA.dano, k); e.dmg0 = e.dmg; if (tem('pressa')) e.ritmo = 1.25;
+    if (!F.on || e.slot) return; const k = F.on.n - 1, hp = Math.pow(FENDA.vida, k); e.arena = F.on.ar; if (A.arena.ilha) e.il = A.arena.ilha; // 9.32: quem nasce depois da viagem anda na ilha-arena e.aggro = true; e.hp *= hp; e.maxHp *= hp; e.dmg *= Math.pow(FENDA.dano, k); e.dmg0 = e.dmg; if (tem('pressa')) e.ritmo = 1.25;
   };
   function chamarOnda() {
     const R = F.on, p = R.p, ar = R.ar, nv = J.nv; R.onda++; E.sfx(p.chefe ? 'boss' : 'omen', 0);

@@ -13,7 +13,7 @@ const F = '"Grenze", "Palatino Linotype", Georgia, serif', FD = '"Grenze Gotisch
 
 export function criarHud() {
   const H = { banner: null, avisos: [], nivelT: 0, hpVis: 1, xpVis: 0, dica: null, avisoG: { s: null, t: -99, visto: -99 } };
-  H.iconeArma = (c, x, y) => { const f = H.foco && H.foco(); if (f) { desenharIcone(c, f, x, y, 40); return; } c.save(); c.translate(x, y); c.rotate(-Math.PI / 4); c.lineCap = 'round'; for (const [cor, w] of [[COR.tinta, 8], ['#8a6a3a', 4.4]]) { c.strokeStyle = cor; c.lineWidth = w; c.beginPath(); c.moveTo(-17, 0); c.lineTo(11, 0); c.stroke(); } c.fillStyle = COR.tinta; c.translate(14, 0); losango(c, 0, 0, 9); c.fillStyle = '#9b6dff'; losango(c, 0, 0, 6); c.restore(); };
+  H.iconeArma = (c, x, y) => { if (H.ritual && H.ritual.on) { c.save(); c.lineWidth = 3; c.strokeStyle = COR.tinta; for (const [ox, oy, r] of [[-9, 6, 8], [8, -6, 11]]) { c.fillStyle = '#b57dff'; c.beginPath(); c.arc(x + ox, y + oy, r, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x + ox - r * .3, y + oy - r * .3, r * .35, 0, Math.PI * 2); c.fill(); } c.restore(); return; } const f = H.foco && H.foco(); if (f) { desenharIcone(c, f, x, y, 40); return; } c.save(); c.translate(x, y); c.rotate(-Math.PI / 4); c.lineCap = 'round'; for (const [cor, w] of [[COR.tinta, 8], ['#8a6a3a', 4.4]]) { c.strokeStyle = cor; c.lineWidth = w; c.beginPath(); c.moveTo(-17, 0); c.lineTo(11, 0); c.stroke(); } c.fillStyle = COR.tinta; c.translate(14, 0); losango(c, 0, 0, 9); c.fillStyle = '#9b6dff'; losango(c, 0, 0, 6); c.restore(); };
   H.iconeFoice = (c, x, y, s = .5) => { const F = H.foice; c.save(); c.translate(x - 15 * s, y + 18 * s); c.rotate(-Math.PI / 3.1); c.scale(s, s); c.translate(-14, 0); pintarFoice(c, F.visuais.visual, F.cor(), 62, 1); c.restore(); };
   H.regiao = (reg) => { H.banner = { nome: reg.nome, sub: reg.sub, nv: reg.cidade ? null : reg.nv, cor: reg.cor, t: 0 }; };
   H.aviso = (s, cor = '#f1e6cf') => { H.avisos.push({ s, cor, t: 3 }); if (H.avisos.length > 3) H.avisos.shift(); };
@@ -130,10 +130,10 @@ export function criarHud() {
     if (H.chefe) { const e = H.chefe, bw = Math.min(520, W * .42), bx = W / 2 - bw / 2, by = 52, k = Math.max(0, e.hp / e.maxHp);
       H.chefeVis = H.chefeVis == null || H.chefeId !== e ? k : lerp(H.chefeVis, k, .06); H.chefeId = e;
       escrever(c, e.def.nome, W / 2, by - 24, 34, COR.osso, 6, FD, 800, bw + 60); barra(c, bx, by, bw, 14, k, H.chefeVis, e.def.col); const f = e.fx, estado = f?.cong > 0 ? 'Congelado' : f?.atord > 0 ? 'Atordoado' : f?.travaT > 0 ? 'Resiste a controle por ' + (Math.ceil(f.travaT * 10) / 10).toFixed(1).replace('.', ',') + ' s' : '';
-      escrever(c, 'Nível ' + e.nv + (estado ? ' · ' + estado : ''), W / 2, by + 31, 16, estado ? '#ffdc87' : COR.osso, 4, undefined, 700, bw); }
+      escrever(c, 'Nível ' + (e.rotNv || e.nv) + (estado ? ' · ' + estado : ''), W / 2, by + 31, 16, estado ? '#ffdc87' : COR.osso, 4, undefined, 700, bw); }
     else H.chefeVis = null;
     if (H.coop) H.coop.tela(c, W, Hh);
-    if (H.fenda) H.fenda.tela(c, W, Hh, !!H.chefe);
+    if (H.fenda) H.fenda.tela(c, W, Hh, !!H.chefe); if (H.ritual) H.ritual.tela(c, W, Hh, !!H.chefe);
     // ----- nome da região ao entrar -----
     if (H.banner) { const b = H.banner, a = b.t < .5 ? b.t / .5 : b.t > 2.6 ? 1 - (b.t - 2.6) / .8 : 1, by = Hh * .22; c.globalAlpha = clamp(a, 0, 1);
       escrever(c, b.nome, W / 2, by, 62, COR.osso, 8, FD, 800, W * .86); c.font = `800 62px ${FD}`; const lw = Math.min(W * .86, c.measureText(b.nome).width) * Math.min(1, b.t * 2.2);

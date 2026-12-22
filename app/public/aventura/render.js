@@ -4,6 +4,7 @@ import { E, TAU, rng, clamp, lerp, canvas } from './motor.js';
 import { desenharSolo } from './chao.js';
 import { desenharNoMundo } from './equipamento.js';
 import { varinhaSimples } from './armas.js';
+import { desenharMaos } from './ritual.js';
 import { enfeiteNoMundo } from './aparencia.js';
 
 /* ---------- fundo: o vazio entre as ilhas ---------- */
@@ -122,7 +123,7 @@ export function desenharMundo(A, Tm) {
     else if (o.sinal) A.sinais.desenhar(c, o.sinal, Tm);
     else if (o.q) A.mag.desenharServo(c, o.q, Tm);
     else if (o.e) A.inim.desenhar(c, o.e, J, Tm);
-    else { const ab = A.final ? A.final.abaixa : 0; c.save(); c.translate(0, -A.trav.altura()); if (ab > 0) { c.translate(J.x, J.y + 10); c.scale(1 + .08 * ab, 1 - .32 * ab); c.translate(-J.x, -J.y - 10); } if (A.mont.on) c.translate(0, -A.mont.desenhar(c, Tm)); const foco = !!(J.equip && J.equip.foco); J.semPonta = J.mao < 1; J.noWand90 = foco || J.semPonta; A.foice.antes(c); const f0 = J.face, [ix, iy] = A.foice.inclina(); J.face = A.foice.rosto(f0); c.translate(ix, iy); const fu = A.ess.on && !A.cena.atual; if (fu) A.ess.antes(c, Tm); E.drawPlayer(J); c.globalAlpha = 1; enfeiteNoMundo(c, J); if (J.semPonta && !foco) varinhaSimples(c, J); desenharNoMundo(c, J, J.equip || {}, Tm); J.face = f0; A.foice.desenhar(c); if (fu) A.ess.depois(c, Tm); c.restore(); }
+    else { const ab = A.final ? A.final.abaixa : 0; c.save(); c.translate(0, -A.trav.altura()); if (ab > 0) { c.translate(J.x, J.y + 10); c.scale(1 + .08 * ab, 1 - .32 * ab); c.translate(-J.x, -J.y - 10); } if (A.mont.on) c.translate(0, -A.mont.desenhar(c, Tm)); const foco = !!(J.equip && J.equip.foco); J.semPonta = J.mao < 1; J.noWand90 = foco || J.semPonta || J.maos; A.foice.antes(c); const f0 = J.face, [ix, iy] = A.foice.inclina(); J.face = A.foice.rosto(f0); c.translate(ix, iy); const fu = A.ess.on && !A.cena.atual; if (fu) A.ess.antes(c, Tm); E.drawPlayer(J); c.globalAlpha = 1; enfeiteNoMundo(c, J); if (J.maos) { if (J.mao > .5 && !A.foice.on()) desenharMaos(c, J, Tm, J.mage.col); } else if (J.semPonta && !foco) varinhaSimples(c, J); desenharNoMundo(c, J, J.equip || {}, Tm); J.face = f0; A.foice.desenhar(c); if (fu) A.ess.depois(c, Tm); c.restore(); }
   }
   if (A.desenharArena) A.desenharArena(c, Tm, 1);
   A.inim.desenharTiros(c, Tm);

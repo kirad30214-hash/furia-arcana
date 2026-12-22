@@ -131,6 +131,7 @@ export function criarMagias(A, grim) {
     const cor = ELEMENTOS[Object.keys(c)[0]].cor;
     let dmg = sp.dano * mult * (.92 + Math.random() * .16);
     if (J.elDano) { let b = 0, n = 0; for (const k in c) { b += (J.elDano[k] || 0) * c[k]; n += c[k]; } if (n) dmg *= 1 + b / n; }
+    if (J.maosMul) dmg *= J.maosMul; // 9.32: dentro da Fenda a magia sai das mãos
     // ígneos: fogo quase não faz nada; água e gelo doem mais
     if (e.def.igneo) { let n = 0, q = 0; for (const k in c) { n += c[k]; q += c[k] * (k === 'fogo' ? .55 : k === 'agua' ? 1.4 : k === 'gelo' ? 1.25 : 1); } dmg *= q / n; if (c.fogo === n && !e.resistiu) { e.resistiu = 1; E.txt(e.x, e.y - e.r - e.h - 26, 'resiste ao fogo', '#ffb27a', 13, .9, true); } }
     // espectros: a Luz dói mais e rasga o véu

@@ -219,7 +219,7 @@ export function criarGuia(A, s, gravar, soltar, pausado) {
   };
   Q.update = dt => {
     if (Q.aberto) return;
-    if (a.ocultar || J.morto > 0 || A.luta || A.nova || A.trav.on || A.fendas.on || A.cidade.espelho.on || A.cena.atual || A.hud.anuncio || s.guia == null || pausado()) return;
+    if (a.ocultar || J.morto > 0 || A.luta || A.nova || A.trav.on || A.fendas.on || A.ritual?.on || A.cidade.espelho.on || A.cena.atual || A.hud.anuncio || s.guia == null || pausado()) return;
     if ((espera -= dt) > 0) return;
     espera = 18;
     const dicas = [
