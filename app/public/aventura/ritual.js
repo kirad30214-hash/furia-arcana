@@ -19,7 +19,7 @@ export const RITUAL = {
   brasa: { vida: 1.25, dano: 1.15, ess: 2 },
   ess: { onda: 3, porCinco: 1, chefe: 25, porVolta: 10, primeira: 150 },
 };
-export const CHEFES_RITUAL = ['lichRitual', 'golemRitual', 'serpenteRitual', 'ferroRitual']; // na ordem do capítulo; os próximos chegam nas próximas versões (PLANO-RITUAL.md)
+export const CHEFES_RITUAL = ['lichRitual', 'golemRitual', 'serpenteRitual', 'ferroRitual', 'bruxaBrasa', 'arquimagoRitual', 'devoradorRitual', 'arautoRitual']; // na ordem do capítulo (PLANO-RITUAL.md): o Arauto, na onda 40, fecha a volta
 const FAMILIAS = ['gosmas', 'espiritos', 'diabretes', 'brutos', 'igneos', 'espectros', 'guardioes', 'invocadores', 'corruptores', 'vorazes'];
 const MUSICAS = ['astral', 'cratera', 'glacial', 'floresta', 'forja'];
 export const REGRAS_BRASA = {
@@ -87,8 +87,9 @@ export function criarRitual(A, SAVE, il, { gravar, anunciar, soltarTeclas }) {
   }
   function chamarOnda() {
     const q = R.on, w = q.onda, ar = q.ar; q.fase = 'luta'; q.t = 0; q.vivos = 0; E.sfx(ehChefe(w) ? 'boss' : 'omen', 0);
-    if (ehChefe(w)) { const { tipo, volta } = chefeDa(w); q.volta = volta; q.chefe = S.chamar(tipo, RITUAL.base, q.il, ar.x, ar.y - 150, ar); A.musica = TIPOS[tipo].musica || 'chefe-lich';
-      if (tem('enxame')) bando(4, familias(w), 0); anunciar(TIPOS[tipo].nome, (volta ? 'mais forte a cada volta · ' : '') + TIPOS[tipo].lema, '#ff9a6b'); return; }
+    if (ehChefe(w)) { const { tipo, volta } = chefeDa(w); q.volta = volta; const T0 = TIPOS[tipo]; if (T0.trio) { const L = T0.trio.map((t, i) => { const g = i / T0.trio.length * TAU - Math.PI / 2, e = S.chamar(t, RITUAL.base, q.il, ar.x + Math.cos(g) * 300, ar.y + Math.sin(g) * 260 - 60, ar); e.atk = 2 + i * .9; return e; }); for (const e of L) e.irmas = L.filter(o => o !== e); q.chefe = L[0]; }
+      else q.chefe = S.chamar(tipo, RITUAL.base, q.il, ar.x, ar.y - 150, ar); A.musica = T0.musica || 'chefe-lich';
+      if (tem('enxame')) bando(4, familias(w), 0); anunciar(T0.grupo || T0.nome, (volta ? 'mais forte a cada volta · ' : '') + T0.lema, '#ff9a6b'); return; }
     A.musica = MUSICAS[Math.floor((w - 1) / RITUAL.chefeCada) % MUSICAS.length]; q.chefe = null;
     const n = Math.round(Math.min(RITUAL.gente[1], RITUAL.gente[0] + w * .3) * (tem('enxame') ? 1.5 : 1)), f = familias(w), um = Math.ceil(n * RITUAL.pulso); q.resto = n - um; q.fams = f; bando(um, f, 1);
   }
@@ -100,7 +101,7 @@ export function criarRitual(A, SAVE, il, { gravar, anunciar, soltarTeclas }) {
   function venceuOnda() {
     const q = R.on, w = q.onda, chefe = ehChefe(w), [n, extra] = pagar(w, chefe); q.feitas++; q.novo = w > G.melhor; G.melhor = Math.max(G.melhor, w); if (chefe) G.marco = Math.max(G.marco, w);
     E.txt(J.x, J.y - 70, '+' + (n + extra) + ' de essência', '#d9a8ff', 22, 1.6, true); J.mana = J.maxMana;
-    if (chefe) { J.hp = Math.min(J.maxHp, J.hp + J.maxHp * RITUAL.curaChefe); q.premio = `+${n} de essência` + (extra ? ` e +${extra} pela primeira vitória sobre ${TIPOS[chefeDa(w).tipo].nome}` : ''); gravar(); encruzilhada(); return; }
+    if (chefe) { J.hp = Math.min(J.maxHp, J.hp + J.maxHp * RITUAL.curaChefe); q.premio = `+${n} de essência` + (extra ? ` e +${extra} pela primeira vitória sobre ${TIPOS[chefeDa(w).tipo].grupo || TIPOS[chefeDa(w).tipo].nome}` : ''); gravar(); encruzilhada(); return; }
     J.hp = Math.min(J.maxHp, J.hp + J.maxHp * RITUAL.cura); gravar(); q.onda++; q.fase = 'espera'; q.espera = 2.4;
     if (ehChefe(q.onda)) A.hud.aviso('Na próxima onda, um chefe', '#ff9a6b');
   }

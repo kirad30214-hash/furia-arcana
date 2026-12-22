@@ -471,7 +471,7 @@ function atualizar(dt) {
   if (!SAVE.dicaG && SAVE.tempo > 75) { SAVE.dicaG = 1; A.hud.aviso('G · Círculo de Runas: monte as suas magias', '#c9a8ff'); }
   if (!SAVE.dicaArma && SAVE.tempo > 40) { SAVE.dicaArma = 1; A.hud.aviso('1 · guardar e pegar a varinha', '#ffd970'); const g = SAVE.grim.espacos || {}; if (g.k1) A.hud.aviso('A magia da tecla 1 agora é no botão direito do mouse', '#ffd970'); if (g.k2) A.hud.aviso('A magia da tecla 2 agora é na tecla H', '#ffd970'); }
   if (!SAVE.dicaAneis && J.nv >= 2 && SAVE.tempo > 30) { SAVE.dicaAneis = 1; A.hud.aviso('Segure Q, E ou R: o círculo se abre e a magia sai mais forte', '#ffd970'); }
-  A.hud.chefe = A.inim.lista.find(e => e.def.mini && !e.dead && e.aggro && dist(e.x, e.y, J.x, J.y) < 950) || null;
+  A.hud.chefe = A.inim.lista.find(e => e.def.mini && !e.dead && !(e.caida > 0) && e.aggro && dist(e.x, e.y, J.x, J.y) < 950) || null;
   A.inim.update(dt, J, A.M, A.view); A.final.update(dt); A.sinais.update(dt); if (!A.memoria.on) A.ecos.update(dt); A.jornadas.update(dt); A.best.update(dt); A.memoria.update(dt); A.pura.update(dt); A.cidade.update(dt); A.forja.update(dt); A.abertura.update(dt); A.tut.update(dt); A.hud.tutAberto = !!A.tut.cartao; A.guia.update(dt); if (A.cena.atual) return;
   for (const il of A.M.ilhas) if (il.bio && A.view && il.reg === A.reg) il.bio.fn.atualizar(il.bio, dt, A.view, il);
   A.baias.update(dt); A.arena.update(dt); // 9.17: a luta vai para a ilha-arena e volta no fim

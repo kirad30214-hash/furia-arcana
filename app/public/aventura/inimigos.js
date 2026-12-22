@@ -144,7 +144,7 @@ export function criarInimigos(mundo) {
     if (f.mald > 0) f.maldAc += dmg * f.maldK; return dmg;
   };
   S.ferir = (e, dmg, J, o = {}) => {
-    if (e.dead || e.spawn > 0 || e.sob || e.exausto > 0) return 0;
+    if (e.dead || e.spawn > 0 || e.sob || e.exausto > 0 || e.caida > 0) return 0;
     if (S.rede && !o.dot && !o.mald && S.rede.foraDaArena(e, J)) return 0;
     if (S.rede && S.rede.deFora(e)) return S.rede.golpe(e, dmg, J, o);
     if (e.def.repassa) return repassar(S, e, dmg, J, o); // corpo do verme: o golpe dói na cabeça
@@ -156,7 +156,7 @@ export function criarInimigos(mundo) {
     if (o.dot) E.txt(e.x, e.y - e.r - e.h - 4, String(Math.max(1, Math.round(dmg))), o.cor || '#ff9a3c', 12, .6, true);
     else { e.hitT = .1; E.txt(q.x, q.y - q.r - q.h - 8, String(Math.round(dmg)), crit ? '#ffd970' : (o.cor || '#f1e6cf'), crit ? 20 : 15, crit ? 1 : .75, true); E.sfx('hit', .03); }
     if (o.kx && !e.def.chefe) { e.x += o.kx; e.y += o.ky; }
-    if (e.hp <= 0 && !segundaVida(S, e)) morrer(e, J);
+    if (e.hp <= 0 && !(e.def.cair && e.def.cair(S, e)) && !segundaVida(S, e)) morrer(e, J);
     return dmg;
   };
   function morrer(e, J) {

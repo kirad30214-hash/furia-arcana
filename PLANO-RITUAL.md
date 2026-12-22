@@ -48,6 +48,6 @@ O Ritual do menu para de crescer. O que ele tem de bom (ondas, chefes, o duelo f
 
 - [x] 9.32.0: modo, regras, mãos, história, ondas, rotas, Lich Ancestral, Golem de Obsidiana. Os chefes mantêm a forma do Ritual antigo (esfera, arcos, rosto), só com a textura em gravura e maiores (pedido do usuário). Até chegarem os outros chefes, os dois se revezam e voltam mais fortes a cada volta.
 - [x] Serpente das Cinzas, Golem de Ferro (9.33.0)
-- [ ] Trio de Bruxas, Arquimago Caído
-- [ ] Devorador do Vazio, Arauto do Rei Demônio
+- [x] Trio de Bruxas, Arquimago Caído (9.34.0)
+- [x] Devorador do Vazio, Arauto do Rei Demônio (9.34.0)
 - [ ] Depois: jogar como um dos grandes magos
