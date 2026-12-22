@@ -19,7 +19,7 @@ export const RITUAL = {
   brasa: { vida: 1.25, dano: 1.15, ess: 2 },
   ess: { onda: 3, porCinco: 1, chefe: 25, porVolta: 10, primeira: 150 },
 };
-export const CHEFES_RITUAL = ['lichRitual', 'golemRitual']; // na ordem do capítulo; os próximos chegam nas próximas versões (PLANO-RITUAL.md)
+export const CHEFES_RITUAL = ['lichRitual', 'golemRitual', 'serpenteRitual', 'ferroRitual']; // na ordem do capítulo; os próximos chegam nas próximas versões (PLANO-RITUAL.md)
 const FAMILIAS = ['gosmas', 'espiritos', 'diabretes', 'brutos', 'igneos', 'espectros', 'guardioes', 'invocadores', 'corruptores', 'vorazes'];
 const MUSICAS = ['astral', 'cratera', 'glacial', 'floresta', 'forja'];
 export const REGRAS_BRASA = {
