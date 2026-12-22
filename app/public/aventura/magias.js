@@ -164,7 +164,7 @@ export function criarMagias(A, grim) {
     let kx = 0, ky = 0;
     if (c.vento) { const a = Math.atan2(e.y - oy, e.x - ox), k = (e.def.mini ? 6 : 20) * c.vento; kx = Math.cos(a) * k; ky = Math.sin(a) * k; }
     else { const a = Math.atan2(e.y - oy, e.x - ox); kx = Math.cos(a) * 4; ky = Math.sin(a) * 4; }
-    dmg *= DOM.maestria(c, crit, f.reacT > reac0 || reagiu > 0); // 9.12: maestria e especialização
+    dmg *= DOM.maestria(c, crit, f.reacT > reac0 || reagiu > 0, dmg); // 9.12: maestria e especialização
     inim().ferir(e, dmg, J, { crit, cor: crit ? null : mixTxt(cor), kx, ky, els: c });
     faiscas(e.x, e.y - e.h, sp, 7, 150, cor);
     // efeitos que ficam

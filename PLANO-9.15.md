@@ -22,6 +22,11 @@ Escrito em 20/12/2026. Situações: **Feito** (já está no jogo), **Proposta** 
 ## Depois do plano (pedidos de 21/12/2026)
 Você aprovou os quatro pendentes: reações dos elementos novos e elementos mais cedo (9.23), arena em todas as lutas (9.24), acabamento (9.25).
 
+## 1s. Feito na 9.31.1 (Maestria pelo dano)
+| Problema | O que mudou |
+|---|---|
+| Maestria desequilibrada: no nível 7, com 3 Arcanos, em 10 s o Feixe ganhava 94 pontos e o Disparo 27, mesmo o Disparo causando mais dano | A maestria contava **1 ponto por acerto**, e o Feixe acerta muitas vezes por segundo. Agora cada acerto dá pontos pelo **dano causado**: 1 ponto vale o dano de 2 golpes de um inimigo do seu nível (até 6 pontos por acerto). Medido (testes/tier/maestria.mjs): Feixe 23 pontos com 673 de dano, Disparo 26,7 com 780, Onda 5,4 com 157, a mesma taxa para todas as formas. O Disparo sobe no mesmo ritmo de antes; o Feixe, cerca de 4 vezes mais devagar. Números em dominio.js (MAESTRIA.porDano e tetoAcerto). |
+
 ## 1r. Feito na 9.31.0 (Santuário das Estrelas)
 | Pedido | O que mudou |
 |---|---|

@@ -5,11 +5,12 @@ import { E, TAU, clamp, dist } from './motor.js';
 import { esfriar, travar } from './controle.js';
 import { ELEMENTOS } from './runas.js';
 import { desenharSelo } from './aneis.js';
+import { danoPorNivel } from './inimigos.js';
 
 const TINTA = '#120a1e';
 
 /* ---------- [Ajustável] maestria ---------- */
-export const MAESTRIA = { niveis: [200, 800, 2000, 4500, 9000], porNivel: .02, abre: 3, potencia: .15, reacao: .35, critico: .3 };
+export const MAESTRIA = { porDano: 2, tetoAcerto: 6, niveis: [200, 800, 2000, 4500, 9000], porNivel: .02, abre: 3, potencia: .15, reacao: .35, critico: .3 };
 export const TIPOS_ESP = [
   { id: 'potencia', nome: 'Potência', desc: '+15% de dano nos acertos com este elemento.' },
   { id: 'reacao', nome: 'Reação', desc: 'Reações começadas por este elemento: +35% de dano.' },
@@ -39,12 +40,14 @@ export function criarDominio({ S, J, A, acertar, proximos, explodir, faiscas, mi
     return 0;
   }
 
-  /* maestria: conta acertos por elemento e devolve o bônus deste acerto */
-  function maestria(c, crit, reagiu) {
+  /* maestria: cresce com o dano causado por elemento (9.31.1: antes era 1 por acerto, e o Feixe, que acerta muito, subia 30 vezes mais rápido) e devolve o bônus deste acerto.
+     Um ponto vale o dano de MAESTRIA.porDano golpes de um inimigo do seu nível, então a conta é igual para todas as formas e todos os níveis */
+  function maestria(c, crit, reagiu, dmg) {
+    const pts = dmg == null ? 1 : Math.min(MAESTRIA.tetoAcerto, dmg / (danoPorNivel(J.nv || 1) * MAESTRIA.porDano));
     let n = 0; for (const k in c) n += c[k]; if (!n) return 1; let b = 0;
     for (const k in c) {
       const m = M[k] || (M[k] = { xp: 0, esp: null }), part = c[k] / n, nv0 = nivelMaestria(m.xp);
-      if (conta()) { m.xp += part; const nv1 = nivelMaestria(m.xp); if (nv1 > nv0 && A.hud) { A.hud.aviso('Maestria de ' + ELEMENTOS[k].nome + ': nível ' + nv1 + (nv1 === MAESTRIA.abre ? ' · K para escolher a especialização' : ''), ELEMENTOS[k].cor); E.sfx('lvl', 0); } }
+      if (conta()) { m.xp += part * pts; const nv1 = nivelMaestria(m.xp); if (nv1 > nv0 && A.hud) { A.hud.aviso('Maestria de ' + ELEMENTOS[k].nome + ': nível ' + nv1 + (nv1 === MAESTRIA.abre ? ' · K para escolher a especialização' : ''), ELEMENTOS[k].cor); E.sfx('lvl', 0); } }
       b += part * MAESTRIA.porNivel * nivelMaestria(m.xp);
       if (m.esp === 'potencia') b += part * MAESTRIA.potencia; else if (m.esp === 'reacao' && reagiu) b += part * MAESTRIA.reacao; else if (m.esp === 'critico' && crit) b += part * MAESTRIA.critico;
     }
