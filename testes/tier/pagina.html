@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tier list da Fúria Arcana</title>
+<meta name="claude:search" content="Tier list de dano das magias do jogo Fúria Arcana: formas, elementos, duplas de elementos com suas reações, trios, runas, magias secretas e a melhor montagem de cada forma. Fileiras coloridas de S a F com fichas, e um botão troca entre dano em chefe e dano em grupo. Medido em simulação com bonecos de treino.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121110);--ink:light-dark(#171411,#f1ece4);--sub:light-dark(#5b544c,#b4aca1);--card:light-dark(#f3f1ee,#1d1b19);--line:light-dark(#171411,#000);--chip:light-dark(#fff,#262320);--red:#d0213a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(40px,6vw,64px)/1.02 'Pirata One',serif;margin:0 0 10px}
+h2{font:400 clamp(30px,4vw,42px)/1.05 'Pirata One',serif;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 12px}
+.sub{color:var(--sub)}
+header{background:var(--ink);color:var(--bg)}
+header .sub{color:light-dark(#cfc7bb,#4d463e)}
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.35;max-width:62ch}
+.lead b{color:#ff6a7c}
+:root[data-theme=light] .lead b{color:#ff6a7c}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar span{font-weight:700}
+button{font:700 16px 'Alegreya Sans',sans-serif;min-height:44px;padding:0 18px;border:3px solid var(--line);background:var(--chip);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{display:flex;gap:16px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--sub)}
+.scroll a{color:var(--ink);font-weight:500;white-space:nowrap}
+.board{border:3px solid var(--line);border-radius:8px;overflow:hidden;margin-top:14px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);border-top:3px solid var(--line)}
+.row:first-child{border-top:0}
+.t{display:grid;place-items:center;font:400 34px 'Pirata One',serif;color:#171411;border-right:3px solid var(--line)}
+.t.Q{background:#171411;color:#ff4b5f;font-size:15px;font-family:'Alegreya Sans';font-weight:800;text-align:center;line-height:1.1}
+.t.S{background:#ef4a3d}.t.A{background:#f39340}.t.B{background:#f5cf4d}.t.C{background:#93c75a}.t.D{background:#69a6ee}.t.F{background:#b3ada6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--card);min-height:64px;align-content:center}
+.c{display:flex;align-items:center;gap:7px;background:var(--chip);border:2px solid var(--line);border-radius:6px;padding:5px 9px;font-weight:700;font-size:16px;line-height:1.15}
+.c small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.c em{font-style:normal;font-weight:800;font-size:15px;color:var(--sub);margin-left:2px}
+.sw{width:16px;height:16px;border:2px solid var(--line);border-radius:3px;flex:none}
+.sws{display:flex;gap:2px;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
+.alt{background:var(--card)}
+.alt .chips{background:var(--bg)}
+.br{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid light-dark(#ddd6cc,#34302b)}
+.br .n{font-weight:700}
+.br .n small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.track{height:20px;background:light-dark(#ebe6df,#2b2723);border-radius:3px;position:relative}
+.fill{height:100%;background:var(--ink);border-radius:3px}
+.fill.r{background:var(--red)}
+.v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.broken{background:#171411;color:#f1ece4}
+.broken h2{color:#ff4b5f}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.steps div{border:3px solid #f1ece4;border-radius:8px;padding:12px}
+.steps b{display:block;font:400 clamp(28px,4vw,40px)/1 'Pirata One',serif;color:#ff4b5f;overflow-wrap:anywhere}
+.broken .sub{color:#b4aca1}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid light-dark(#ddd6cc,#34302b);vertical-align:top}
+th{border-bottom:3px solid var(--line)}
+td .v{display:inline}
+code{font:inherit}
+ul{padding-left:20px;max-width:75ch}
+li{margin-bottom:6px}
+@media(max-width:600px){.row{grid-template-columns:48px minmax(0,1fr)}.t{font-size:28px}.br{grid-template-columns:minmax(0,1fr) 4.5em}.br .track{grid-column:1/-1;grid-row:2}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Tier list da Fúria Arcana</h1>
+<p class="lead">A <b>Espada Conjurada</b> é a forma mais forte, <b>Arcano com Sombra</b> é a melhor dupla, e <b>Sangue com Ácido</b> está quebrado: é um bug que faz o dano crescer sem limite.</p>
+<p class="sub">Medi 1.288 misturas de elementos em cada uma das 16 formas (20.608 magias), depois 64 conjuntos de runas nas melhores, mais as 8 magias secretas. Tudo no anel 3, sem crítico, 20 segundos contra bonecos de treino.</p>
+</div></header>
+<div class="bar"><span>Dano em:</span><button id="mUm" aria-pressed="true">Chefe (um alvo)</button><button id="mTudo" aria-pressed="false">Grupo (vários)</button></div>
+<nav class="scroll"><a href="#formas">Formas</a><a href="#elementos">Elementos</a><a href="#duplas">Duplas</a><a href="#trios">Trios</a><a href="#runas">Runas</a><a href="#montagens">Montagens</a><a href="#secretas">Secretas</a><a href="#quebrado">Quebrado</a><a href="#como">Como medi</a></nav>
+
+<section class="band" id="formas"><div class="in">
+<h2>Formas: a Espada bate em tudo</h2>
+<p class="sub" id="fNota"></p>
+<div class="board" id="bF"></div>
+</div></section>
+
+<section class="band alt" id="elementos"><div class="in">
+<h2>Elementos: Fogo e Sombra no topo</h2>
+<p class="sub">A nota é a média de cada elemento em todas as misturas em que aparece, comparada com a magia típica daquela forma. ×1,20 quer dizer 20% acima do normal. Embaixo de cada um, o valor dele puro (os três iguais).</p>
+<div class="board" id="bE"></div>
+</div></section>
+
+<section class="band" id="duplas"><div class="in">
+<h2>Duplas: as 182 junções de dois elementos</h2>
+<p class="sub">Cada ficha é uma magia com dois de um elemento e um de outro (Arcano, Arcano, Sombra aparece como Arcano › Sombra). O nome embaixo é a reação que a dupla tem. O número compara com a magia típica da forma, na média das 16 formas.</p>
+<div class="board" id="bD"></div>
+</div></section>
+
+<section class="band alt" id="trios"><div class="in">
+<div class="grid2">
+<div><h2>Os trios mais fortes</h2><p class="sub">Qualquer combinação de três elementos, na melhor ordem, média das 16 formas.</p><div id="tTop"></div></div>
+<div><h2>Os trios mais fracos</h2><p class="sub">Natureza com Água ou Vento cura e prende, mas quase não fere.</p><div id="tBot"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="runas"><div class="in">
+<h2>Runas: Corrente vale cada moeda</h2>
+<p class="sub">Ganho de dano sobre a mesma magia sem runa, medido nas melhores misturas de cada forma. ×1,10 é 10% a mais. Inclui todas as 63 combinações de uma, duas e três runas.</p>
+<div class="board" id="bR"></div>
+</div></section>
+
+<section class="band alt" id="montagens"><div class="in">
+<h2>A melhor montagem de cada forma</h2>
+<p class="sub">A mistura e as runas que dão mais dano por segundo em cada forma, sem as misturas com bug.</p>
+<div class="scroll" style="padding:0;border:0"><table class="stack" id="tbM"><thead><tr><th>Forma</th><th>Para chefe</th><th>Dano/s</th><th>Para grupo</th><th>Dano/s</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="secretas"><div class="in">
+<h2>Magias secretas: o Eclipse Total reina</h2>
+<p class="sub">Dano por segundo de cada secreta no anel em que ela abre (ou anel 3), com o valor no anel 5 entre parênteses. A barra vermelha é o Eclipse.</p>
+<div id="sec"></div>
+</div></section>
+
+<section class="band broken" id="quebrado"><div class="in">
+<h2>Quebrado: Ferida Aberta</h2>
+<p>A reação <b>Ferida Aberta</b> (Sangue acertando um alvo corroído) dobra o sangramento a cada acerto e não tem teto. Uma magia rápida, como o Disparo de Sangue, Sangue e Ácido, dobra o dano várias vezes por segundo. Contra chefe isso vira morte instantânea.</p>
+<div class="steps" id="fer"></div>
+<p class="sub">Dano por segundo do Disparo Sangue, Sangue, Ácido contra um boneco, medido por quanto tempo a luta dura. Também acontece com Ferro, Água e Sangue juntos, porque a Ferrugem corrói o alvo e liga a mesma reação. Essas misturas ficaram fora de todas as outras listas.</p>
+</div></section>
+
+<section class="band" id="como"><div class="in">
+<h2>Como medi, e o que não conta</h2>
+<ul>
+<li>Cada magia foi lançada sem parar por 20 segundos no campo de treino do jogo, com mana infinita, sem crítico e sem bônus de dano. "Chefe" é o dano num boneco só; "grupo" é o dano somado num grupo de bonecos.</li>
+<li>Só conta dano. Cura, escudo, lentidão, prender, atordoar e puxar não aparecem. Por isso Escudo, Orbe e Natureza parecem fracos, mas servem para outra coisa.</li>
+<li>Bonecos não andam nem desviam. Formas lentas de acertar (Meteoros, Portal) podem ser melhores ou piores numa luta real.</li>
+<li>Custo de mana e recarga não entram na nota, mas aparecem nas formas. Sangue também cobra vida.</li>
+<li>O anel do Círculo muda muito o dano. Tudo está no anel 3 para comparar igual.</li>
+</ul>
+</div></section>
+
+<script>
+{
+const D = __DATA__;
+const EL = {arcano:['Arcano','#b57dff'],fogo:['Fogo','#ff7a2e'],gelo:['Gelo','#7fd8ff'],acido:['Ácido','#a8e83a'],raio:['Raio','#ffe66b'],vento:['Vento','#bff7e6'],terra:['Terra','#d9a860'],agua:['Água','#4aa8ff'],luz:['Luz','#fff0a8'],sombra:['Sombra','#9a62f0'],ferro:['Ferro','#b8c2cc'],natureza:['Natureza','#5fbf4a'],som:['Som','#ff8fc8'],sangue:['Sangue','#d0213a']};
+const FO = {disparo:'Disparo',onda:'Onda',marca:'Marca',explosao:'Explosão Atrasada',feixe:'Feixe',aura:'Aura',invocacao:'Invocação',salto:'Salto',orbe:'Orbe Orbital',parede:'Parede Elemental',espada:'Espada Conjurada',escudo:'Escudo Elemental',armadilha:'Armadilha Rúnica',meteoros:'Chuva de Meteoros',familiar:'Familiar Mágico',portal:'Portal Dimensional'};
+const RU = {eco:'Eco',prisma:'Prisma',peso:'Peso',semente:'Semente',corrente:'Corrente',gravidade:'Gravidade',avesso:'Avesso'};
+const RE = [['fogo','gelo','Derretimento'],['gelo','fogo','Choque Térmico'],['fogo','acido','Combustão'],['acido','gelo','Estilhaço'],['vento','fogo','Redemoinho'],['raio','gelo','Condução'],['terra','gelo','Fratura'],['terra','fogo','Magma'],['agua','fogo','Vapor'],['raio','agua','Eletrocução'],['gelo','agua','Congelamento'],['luz','gelo','Refração'],['luz','acido','Purificação'],['sombra','fogo','Fogo-Negro'],['luz','sombra','Eclipse'],['sombra','luz','Eclipse'],['terra','agua','Lama'],['vento','gelo','Nevasca'],['arcano','sombra','Ruptura Dimensional'],['terra','luz','Cristalização'],['raio','ferro','Para-raios'],['ferro','agua','Ferrugem'],['natureza','agua','Brotação'],['fogo','natureza','Incêndio'],['vento','som','Eco do Vento'],['sombra','sangue','Hemorragia'],['sangue','acido','Ferida Aberta'],['luz','sangue','Transfusão'],['vento','acido','Nuvem Tóxica']];
+const reac = (a, b) => [...new Set(RE.filter(r => (r[0] === a && r[1] === b) || (r[0] === b && r[1] === a)).map(r => r[2]))].join(', ');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const n1 = v => v.toLocaleString('pt-BR', {maximumFractionDigits: v < 10 ? 1 : 0});
+const x2 = v => '×' + v.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const sw = e => `<i class="sw" style="background:${EL[e][1]}"></i>`;
+const els = l => l.map(e => EL[e][0]).join(', ');
+const T = ['S', 'A', 'B', 'C', 'D', 'F'], FR = [.12, .2, .25, .2, .13, .1];
+let modo = 'um';
+// divide em fileiras pela posição: S os 12% de cima, F os 10% de baixo
+function board(id, list, val, chip, extra) {
+  const s = [...list].sort((a, b) => val(b) - val(a)), rows = T.map(() => []); let acc = 0;
+  s.forEach((q, i) => { let k = 0, f = FR[0]; while (k < 5 && i >= Math.round(f * s.length)) f += FR[++k]; rows[k].push(q); });
+  let h = extra ? `<div class="row"><div class="t Q">QUE&shy;BRADO</div><div class="chips">${extra}</div></div>` : '';
+  h += rows.map((r, k) => `<div class="row"><div class="t ${T[k]}">${T[k]}</div><div class="chips">${r.map(chip).join('')}</div></div>`).join('');
+  document.getElementById(id).innerHTML = h;
+}
+function bars(id, list, val, label, red) {
+  const mx = Math.max(...list.map(val));
+  document.getElementById(id).innerHTML = list.map(q => `<div class="br"><div class="n">${label(q)}</div><div class="track"><div class="fill${red && red(q) ? ' r' : ''}" style="width:${(val(q) / mx * 100).toFixed(1)}%"></div></div><div class="v">${q.vt || x2(val(q))}</div></div>`).join('');
+}
+function draw() {
+  const u = modo === 'um', K = u ? 'um' : 'tudo';
+  // formas
+  board('bF', D.formas, q => q[K + 'Med'], q => `<div class="c"><div>${FO[q.f]} <em>${n1(q[K + 'Med'])}/s</em><small>${q.mana} de mana · recarga ${q.cd ? n1(q.cd) + ' s' : 'contínua'}</small></div></div>`);
+  document.getElementById('fNota').textContent = 'O número é o dano por segundo da mistura típica (a do meio) em cada forma, anel 3, sem runas. ' + (u ? 'Contra um alvo, Disparo e Feixe vêm logo atrás da Espada.' : 'Em grupo, Armadilha, Onda e Explosão sobem muito, porque acertam vários de uma vez.');
+  // elementos
+  board('bE', D.el, q => q[K + 'Q'], q => `<div class="c">${sw(q.e)}<div>${EL[q.e][0]} <em>${x2(q[K + 'Q'])}</em><small>puro ${x2(q[K])}</small></div></div>`);
+  // duplas
+  const ok = D.duplas.filter(q => !q.bug), bug = D.duplas.filter(q => q.bug);
+  const dchip = q => { const r = reac(q.a, q.b); return `<div class="c"><span class="sws">${sw(q.a)}${sw(q.a)}${sw(q.b)}</span><div>${EL[q.a][0]} › ${EL[q.b][0]} <em>${x2(q[K])}</em>${r ? `<small>${r}</small>` : ''}</div></div>`; };
+  board('bD', ok, q => q[K], dchip, bug.map(q => `<div class="c"><span class="sws">${sw(q.a)}${sw(q.a)}${sw(q.b)}</span><div>${EL[q.a][0]} › ${EL[q.b][0]}<small>Ferida Aberta: sem limite</small></div></div>`).join(''));
+  // trios
+  const tr = [...D.trios].sort((a, b) => b[K] - a[K]), tl = q => `<span class="sws" style="display:inline-flex;margin-right:6px">${q.el.map(sw).join('')}</span>${els(q.el)}`;
+  bars('tTop', tr.slice(0, 12), q => q[K], tl);
+  bars('tBot', tr.slice(-8).reverse(), q => q[K], tl);
+  // runas
+  board('bR', D.runas, q => q[K], q => `<div class="c"><div>${q.r.map(r => RU[r]).join(' + ')} <em>${x2(q[K])}</em></div></div>`);
+  // montagens
+  const mm = [...D.montF].sort((a, b) => (u ? b.u.um - a.u.um : b.t.tudo - a.t.tudo));
+  document.querySelector('#tbM tbody').innerHTML = mm.map(q => `<tr><td><b>${FO[q.f]}</b></td><td>${els(q.u.el)}<br><span class="sub">${q.u.r.map(r => RU[r]).join(', ')}</span></td><td><b>${n1(q.u.um)}</b></td><td>${els(q.t.el)}<br><span class="sub">${q.t.r.map(r => RU[r]).join(', ')}</span></td><td><b>${n1(q.t.tudo)}</b></td></tr>`).join('');
+  // secretas
+  const sc = D.secretas.map(q => ({...q, vt: n1(q[K]) + ' (' + n1(q[K + '5']) + ')'})).sort((a, b) => b[K] - a[K]);
+  bars('sec', sc, q => q[K], q => `${esc(q.nome)}<small>${FO[q.forma]} · ${els(q.el)} · ${RU[q.runa]}</small>`, q => q.k === 'eclipse');
+}
+document.getElementById('fer').innerHTML = D.ferida.map(q => `<div><span>${q.seg} segundos</span><b>${n1(q.um)}</b><span>por segundo</span></div>`).join('');
+const bU = document.getElementById('mUm'), bT = document.getElementById('mTudo');
+const set = m => { modo = m; bU.setAttribute('aria-pressed', m === 'um'); bT.setAttribute('aria-pressed', m === 'tudo'); draw(); try { localStorage.setItem('tierModo', m); } catch (e) {} };
+bU.addEventListener('click', () => set('um')); bT.addEventListener('click', () => set('tudo'));
+let m0 = 'um'; try { m0 = localStorage.getItem('tierModo') || 'um'; } catch (e) {}
+set(m0 === 'tudo' ? 'tudo' : 'um');
+}
+</script>
+</body>
+</html>

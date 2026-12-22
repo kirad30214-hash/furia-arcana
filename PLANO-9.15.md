@@ -22,6 +22,12 @@ Escrito em 20/12/2026. Situações: **Feito** (já está no jogo), **Proposta** 
 ## Depois do plano (pedidos de 21/12/2026)
 Você aprovou os quatro pendentes: reações dos elementos novos e elementos mais cedo (9.23), arena em todas as lutas (9.24), acabamento (9.25).
 
+## 1o. Feito na 9.29.1 (Tier list e Ferida Aberta corrigida)
+| Pedido | O que mudou |
+|---|---|
+| Tier list de tudo | Medi as 16 formas × 1.288 misturas de elementos, 64 conjuntos de runas e as 8 secretas no campo de treino (`testes/tier/`: `medir-tudo.mjs`, `medir-runas.mjs`, `agregar.mjs`, página em `pagina.html`). Espada é a forma mais forte; Arcano + Sombra, a melhor dupla; Corrente, a melhor runa; Eclipse Total, a melhor secreta. |
+| Bug achado | A Ferida Aberta (Sangue em alvo corroído) dobrava o sangramento a cada acerto, sem limite: em 20 s um Disparo de Sangue/Ácido dava 444 milhões por segundo. Ferro + Água + Sangue também caía nela, pela Ferrugem. Agora o sangramento dobra, mas não passa de 90% do dano do golpe (`elementos-novos.js`). O mesmo Disparo fica em ~71/s. |
+
 ## 1n. Feito na 9.29.0 (Sons de ataque novos)
 | Pedido | O que mudou |
 |---|---|

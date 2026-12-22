@@ -16,3 +16,5 @@ furia arcana musicas/
 *.log
 Thumbs.db
 desktop.ini
+testes/tier/*.json
+testes/tier/tier-pagina.html

@@ -170,7 +170,7 @@ export const REACOES = [
   { a: 'fogo', b: 'natureza', nome: 'Incêndio', desc: 'Fogo em alvo preso por raízes: dano ×1,4 e a chama pega em todos em volta' },
   { a: 'vento', b: 'som', nome: 'Eco do Vento', desc: 'Vento em alvo com 2 ou mais notas: as notas estouram na hora, numa onda maior' },
   { a: 'sombra', b: 'sangue', nome: 'Hemorragia', desc: 'Sombra em alvo sangrando: todo o sangramento que faltava sai de uma vez, mais forte, e metade cura você' },
-  { a: 'sangue', b: 'acido', nome: 'Ferida Aberta', desc: 'Sangue em alvo corroído: o sangramento dobra' },
+  { a: 'sangue', b: 'acido', nome: 'Ferida Aberta', desc: 'Sangue em alvo corroído: o sangramento dobra, até 90% do dano do golpe' },
   { a: 'luz', b: 'sangue', nome: 'Transfusão', desc: 'Luz em alvo sangrando: dano ×1,3 e cura 5% da sua vida' },
   { a: 'vento', b: 'acido', nome: 'Nuvem Tóxica', desc: 'Vento em alvo corroído: uma nuvem corrosiva anda com o vento' },
 ];
