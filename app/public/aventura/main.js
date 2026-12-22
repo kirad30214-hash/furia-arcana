@@ -414,9 +414,12 @@ function interagir(fazer) {
   if (ex) { if (!fazer) { A.hud.dicaPos = { x: ex.x, y: ex.y }; return ex.dica; } ex.fazer(); return true; }
   const ca = A.cacos.find(q => cacoLivre(q) && dist(q.x, q.y, J.x, J.y) < 90);
   if (ca && J.morto <= 0) { if (!fazer) { A.hud.dicaPos = { x: ca.x, y: ca.y - 50 }; return 'E · Pegar o caco de espelho'; } pegarCaco(ca); return true; }
-  const si = !A.luta && J.morto <= 0 && A.sinais.perto();
+  // 9.29.2: um objeto de jornada em cima de uma placa (o 2º caderno de Ozren) ficava sem E: vale o que estiver mais perto
+  const jo0 = !A.luta && J.morto <= 0 && A.jornadas.perto(), joObj = jo0 && jo0.k === 'obj' ? jo0.o : null;
+  let si = !A.luta && J.morto <= 0 && A.sinais.perto(); if (si && joObj && dist(joObj.x, joObj.y, J.x, J.y) <= dist(si.x, si.y, J.x, J.y) + 30) si = null;
   if (si) { if (!fazer) { A.hud.dicaPos = { x: si.x, y: si.y - 60 }; return 'E · ' + si.dica; } const novoS = !A.sinais.visto(si); A.sinais.olhar(si); if (novoS) A.jornadas.xpExplorar(si.id); return true; }
-  const li = A.licoes.perto(); // 9.23: as Pedras dos grandes magos
+  let li = A.licoes.perto(); // 9.23: as Pedras dos grandes magos
+  if (li && joObj && dist(joObj.x, joObj.y, J.x, J.y) <= dist(li.x, li.y, J.x, J.y) + 30) li = null;
   if (li) { if (!fazer) { A.hud.dicaPos = { x: li.x, y: li.y - 75 }; return A.licoes.dica(li); } A.licoes.usar(li); return true; }
   const jo = !A.luta && J.morto <= 0 && A.jornadas.perto();
   if (jo) { if (!fazer) { A.hud.dicaPos = { x: jo.k === 'obj' ? jo.o.x : jo.q.x, y: (jo.k === 'obj' ? jo.o.y : jo.q.y) - 60 }; return A.jornadas.dica(jo); } A.jornadas.usar(jo); return true; }

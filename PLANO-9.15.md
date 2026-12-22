@@ -22,6 +22,14 @@ Escrito em 20/12/2026. Situações: **Feito** (já está no jogo), **Proposta** 
 ## Depois do plano (pedidos de 21/12/2026)
 Você aprovou os quatro pendentes: reações dos elementos novos e elementos mais cedo (9.23), arena em todas as lutas (9.24), acabamento (9.25).
 
+## 1p. Feito na 9.29.2 (Correções)
+| Problema | O que mudou |
+|---|---|
+| Feixe de Sangue não cobrava vida | O Feixe pagava a mana a cada pulso, mas não chamava o Pacto. Agora cobra aos poucos: segurar 1 s custa o mesmo que um lançamento (`magias.js`, `NOV.pagar(sp, periodo)`). |
+| Sangramento voltava depois de acabar | O valor do sangramento ficava guardado no inimigo, e a Ferida Aberta dobrava esse valor velho. Agora ele zera quando acaba (`inimigos.js`), e a reação só usa um sangramento ativo. |
+| Tutorial travava depois de recarregar | O passo "Teste a magia nova" guardava só na memória quantos inimigos você tinha ao fechar o Círculo. Agora isso fica no save (`SAVE.tutAbates`). |
+| Caderno de Ozren sem E | O 2º caderno caiu em cima de uma placa ("Olhar os círculos"), e a tecla E sempre lia a placa. Agora, com um objeto de jornada e uma placa (ou Pedra) perto, vale o que estiver mais perto. Testado nos 31 objetos de jornada. |
+
 ## 1o. Feito na 9.29.1 (Tier list e Ferida Aberta corrigida)
 | Pedido | O que mudou |
 |---|---|

@@ -27,7 +27,7 @@ export function criarTutorial(A, SAVE, gravar) {
     { id: 'vestir', t: 'Vestir', k: ['I'], s: 'Aperte I e clique na relíquia para vestir. Ela aparece no seu mago.', feito: vestiu },
     { id: 'circulo', t: 'Círculo de Runas', k: ['G'], s: 'Aperte G. É lá que você monta as suas magias.', feito: () => false }, // passa ao abrir (T.noG)
     { id: 'montar', t: 'Círculo de Runas', k: ['G'], s: 'Aperte G de novo e troque um elemento da magia.', feito: () => false },
-    { id: 'testar', t: 'Teste a magia nova', k: ['Clique'], s: 'Feche o Círculo e use a magia nova numa gosma.', alvo: inimigo, feito: () => (SAVE.abates || 0) > (T.abatesG ?? 1e9) },
+    { id: 'testar', t: 'Teste a magia nova', k: ['Clique'], s: 'Feche o Círculo e use a magia nova numa gosma.', alvo: inimigo, feito: () => (SAVE.abates || 0) > (SAVE.tutAbates ??= SAVE.abates || 0) }, // 9.29.2: a conta fica no save (antes sumia ao recarregar e o passo travava)
     { id: 'mapa', t: 'Mapa', k: ['Tab'], s: 'Segure Tab para ver o mapa da ilha.', feito: () => !!aj().mapa },
     { id: 'pronto', t: 'Pronto!', k: ['F1'], s: 'Siga a Jornada no canto da tela. F1 mostra todas as teclas.', feito: () => tempo > 7 },
   ];
@@ -65,7 +65,7 @@ export function criarTutorial(A, SAVE, gravar) {
     if (J.morto > 0 || A.cena.atual) return;
     if (!T.ativo()) { if (!aj().ocultar) dicas(dt); if (dica) { T.cartao = { t: 'Dica', k: dica.k, s: dica.s, sub: dica.t }; T.seta = dica.alvo ? dica.alvo() : null; } return; }
     const p = PASSOS[i()];
-    if (p.id === 'montar' && SAVE.tut === i() && antesG === 'feito') { antesG = null; T.abatesG = SAVE.abates || 0; avancar(); return; }
+    if (p.id === 'montar' && SAVE.tut === i() && antesG === 'feito') { antesG = null; SAVE.tutAbates = SAVE.abates || 0; avancar(); return; }
     if (p.feito()) { avancar(); return; }
     T.cartao = { t: p.t, k: p.k, s: typeof p.s === 'function' ? p.s() : p.s, n: i() + 1, de: PASSOS.length };
     T.seta = p.alvo ? p.alvo() : null;

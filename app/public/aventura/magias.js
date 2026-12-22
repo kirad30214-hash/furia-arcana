@@ -253,7 +253,7 @@ export function criarMagias(A, grim) {
     S.feixe = F; F.t += dt;
     if (novo) E.sfx('beam', .2);
     if (pulso) {
-      J.mana = Math.max(0, J.mana - custo); F.tick = Math.max(0, F.tick - periodo); F.pago += periodo;
+      J.mana = Math.max(0, J.mana - custo); F.tick = Math.max(0, F.tick - periodo); F.pago += periodo; NOV.pagar(sp, periodo); // 9.29.2: o Sangue também cobra vida no Feixe, aos poucos
       if (F.n !== nA) {
         abriu(nA, sp);
         if (rec && !F.rec) { E.sfx('void', 0); E.addShake(12); if (!A.treino && A.aoDescobrir) A.aoDescobrir(rec, def, sp); }

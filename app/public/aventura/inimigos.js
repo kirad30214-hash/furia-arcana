@@ -192,7 +192,8 @@ export function criarInimigos(mundo) {
     // 9.22: notas do Som, raízes e sementes da Natureza, sangramento do Sangue
     if (f.notaT > 0) f.notaT -= dt; if (f.ima > 0) f.ima -= dt; if (f.semT > 0) f.semT -= dt; if (f.raiz > 0) f.raiz -= dt;
     if (f.sangra > 0) { f.sangra -= dt; f.sTick = (f.sTick || 0) - dt;
-      if (f.sTick <= 0) { f.sTick = .5; const anda = dist(e.x, e.y, f.sx ?? e.x, f.sy ?? e.y) > 6; f.sx = e.x; f.sy = e.y; const d = f.sdps * .5 * (anda ? 1.8 : 1); S.ferir(e, d, J, { dot: true, cor: '#d0213a' }); if (J && J.hp > 0 && J.morto <= 0 && !S.rede?.soVer) J.hp = Math.min(J.maxHp, J.hp + d * .3); if (e.dead) return 1; }
+      if (f.sangra <= 0) { f.sangra = 0; f.sdps = 0; f.sTick = 0; } // 9.29.2: acabou, zera (não volta numa reação depois)
+      else if (f.sTick <= 0) { f.sTick = .5; const anda = dist(e.x, e.y, f.sx ?? e.x, f.sy ?? e.y) > 6; f.sx = e.x; f.sy = e.y; const d = f.sdps * .5 * (anda ? 1.8 : 1); S.ferir(e, d, J, { dot: true, cor: '#d0213a' }); if (J && J.hp > 0 && J.morto <= 0 && !S.rede?.soVer) J.hp = Math.min(J.maxHp, J.hp + d * .3); if (e.dead) return 1; }
       if (Math.random() < dt * 8) E.spark(e.x + (Math.random() - .5) * e.r, e.y - e.h * .5, 0, 70, .5, 3, Math.random() < .5 ? '#8a0f1e' : '#d0213a', .95); }
     return atualizarControle(e, f, dt);
   }

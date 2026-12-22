@@ -54,13 +54,15 @@ export function criarNovos(A, S, inim, proximos, anel) {
     if (c.fogo && f.raiz > 0) { ok('Incêndio', '#ff9a3c'); proximos(e.x, e.y, 160, o => { const g = inim().fx(o); g.queima = 3; g.qdps = Math.max(g.qdps || 0, base * .35); }); anel(e.x, e.y, 160, '#ff7a2e'); return 1.4; }
     if (c.vento && f.notaT > 0 && f.notas >= 2) { ok('Eco do Vento', '#ffd0ea'); const R = NOVOS.som.R * 1.5; f.notas = 0; anel(e.x, e.y, R, '#ff8fc8'); proximos(e.x, e.y, R, o => { if (o !== e) inim().ferir(o, base * .9, J, { cor: '#ff8fc8' }); }); return 1.2; }
     if (c.sombra && f.sangra > 0) { ok('Hemorragia', '#d0213a'); const v = f.sdps * f.sangra * 1.5; f.sangra = 0; if (v > 0) { inim().ferir(e, v, J, { cor: '#d0213a' }); J.hp = Math.min(J.maxHp, J.hp + v * .5); E.txt(J.x, J.y - 40, '+' + Math.round(v * .5), '#9be86f', 15, .9, true); } return 1; }
-    if (c.sangue && f.corr > 0) { ok('Ferida Aberta', '#ff5a6a'); f.sdps = Math.max(f.sdps || 0, Math.min((f.sdps || 0) * 2 + base * .2, base * .9)); /* 9.29.1: dobra, mas não passa de 90% do golpe (antes dobrava sem fim) */ f.sangra = Math.max(f.sangra || 0, NOVOS.sangue.dura); return 1.15; }
+    if (c.sangue && f.corr > 0) { ok('Ferida Aberta', '#ff5a6a'); const s0 = f.sangra > 0 ? f.sdps || 0 : 0; /* 9.29.2: sangramento que já acabou não volta */ f.sdps = Math.max(s0, Math.min(s0 * 2 + base * .2, base * .9)); /* 9.29.1: dobra, mas não passa de 90% do golpe (antes dobrava sem fim) */ f.sangra = Math.max(f.sangra || 0, NOVOS.sangue.dura); return 1.15; }
     if (c.luz && f.sangra > 0) { ok('Transfusão', '#ffe0e2'); const v = Math.round(J.maxHp * .05); J.hp = Math.min(J.maxHp, J.hp + v); E.txt(J.x, J.y - 40, '+' + v, '#9be86f', 15, .9, true); return 1.3; }
     return 0;
   };
 
   /* o Pacto: chamado ao pagar a magia */
-  Q.pagar = sp => { if (!sp.pacto) return; const v = Math.round(J.maxHp * sp.pacto); if (v > 0 && J.hp > v + 1) { J.hp -= v; E.txt(J.x, J.y - 34, '-' + v, '#d0213a', 13, .6, true); } };
+  /* k é a fração de um lançamento: o Feixe paga a cada pulso, e a vida que sobra de um pulso passa para o próximo (9.29.2) */
+  Q.pacAc = 0;
+  Q.pagar = (sp, k = 1) => { if (!sp.pacto) return; Q.pacAc += J.maxHp * sp.pacto * k; const v = Math.floor(Q.pacAc + 1e-9); if (v <= 0) return; Q.pacAc -= v; if (J.hp > v + 1) { J.hp -= v; if (k >= 1) E.txt(J.x, J.y - 34, '-' + v, '#d0213a', 13, .6, true); } };
 
   /* o Ferro na hora de levar dano */
   Q.defesa = () => (J.blindaT > 0 ? 1 - J.blindaK : 1);
