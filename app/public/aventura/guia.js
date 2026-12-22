@@ -100,7 +100,7 @@ export function criarGuia(A, s, gravar, soltar, pausado) {
     ['Teclas', () => {
       const t = (k, d) => '<div>' + k.split(' ').map(x => '<kbd>' + x + '</kbd>').join('') + '<span>' + d + '</span></div>', g = n => '<h4>' + n + '</h4>';
       return '<div class="ga-tec">' + g('Andar e lutar') + t('W A S D', 'andar') + t('Clique', 'magia principal') + t('Q', 'magia de área') + t('Espaço', 'saltar (esquiva)') + t('E R F', 'mais magias (níveis 3, 5 e 9)') + t('Direito H V', 'magias dos níveis 20, 40 e 60') + t('1', 'pegar ou guardar a varinha') + t('2', 'foice (quando tiver)') + t('E', 'falar, usar, acender santuário') +
-        g('Telas') + t('G', 'Círculo de Runas: montar magias') + t('I', 'relíquias') + t('C', 'atributos e pontos') + t('Tab', 'mapa (segure)') + t('K', 'maestria dos elementos') + t('T', 'viajar entre santuários') +
+        g('Telas') + t('G', 'Círculo de Runas: montar magias') + t('I', 'relíquias') + t('C', 'atributos e pontos') + t('Tab', 'mapa (segure)') + t('K', 'maestria dos elementos') + t('L', 'bestiário: criaturas, montarias, relíquias e secretas') + t('T', 'viajar entre santuários') +
         g('Mais tarde') + t('X', 'montaria') + t('Z', 'transformação') + t('L', 'largar relíquia para um amigo') + (s.rei ? t('B', 'Cataclisma') : t('Esc', 'pausa')) + '</div>' +
         '<div class="ga-tut">' + (A.tut && A.tut.ativo() ? '<button data-tut="pular">Pular tutorial</button>' : '<button data-tut="refazer">Refazer o tutorial</button>') + '</div>';
     }],

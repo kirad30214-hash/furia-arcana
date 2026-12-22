@@ -22,6 +22,8 @@ import { animarMontaria, desenharViva } from './baias.js';
 import { criarFendas, desenharRasgo, FENDA } from './fendas.js';
 import { criarBau, desenharBau, BAU } from './bau.js';
 import { criarCacadas, desenharMural, CACA } from './cacadas.js';
+import { estanteBase } from './obj-praca.js';
+const ESTANTE = { pos: longe(400, -40) }; // 9.30: a estante do Bestiário, espelhando o baú do outro lado da praça
 import { longe, noSantuario, naOficina, noEstabulo } from './cidade-plano.js';
 import { criarFavores, desenharPresente, marcaDePedido, FAVORES } from './favores.js';
 
@@ -60,9 +62,9 @@ export function construirCidade(il) {
   [[-135, 690], [135, 690], [-135, 545], [135, 545], [-135, 400], [135, 400], [-285, 245], [285, 245], [-285, -85], [285, -85]].forEach(([x, y], i) => peca({ k: 'lampiao', col: 10, reg: i }, Math.sign(x) * 135 === x ? x : L(x, y)[0], L(x, y)[1]));
   [[-120, 800, -1], [120, 800, 1], [-165, 320, -1], [165, 320, 1], [-265, -185, -1], [265, -185, 1]].forEach(([x, y, dir], i) => peca({ k: 'bandeira', dir, i }, Math.abs(x) < 170 ? x : L(x, y)[0], L(x, y)[1]));
   peca({ k: 'quadro', cols: [{ dx: -74, dy: -2, r: 11 }, { dx: 74, dy: -2, r: 11 }, { dx: -26, dy: -4, r: 26 }, { dx: 26, dy: -4, r: 26 }] }, PATIO.x, PATIO.y - 25);
-  peca({ k: 'rasgo', cols: [{ dx: -68, dy: -2, r: 22 }, { dx: 68, dy: -2, r: 22 }, { dx: 0, dy: -10, r: 30 }] }, FENDA.pos.x, FENDA.pos.y); peca({ k: 'bau', cols: [{ dx: -20, dy: -4, r: 22 }, { dx: 20, dy: -4, r: 22 }] }, BAU.pos.x, BAU.pos.y); peca({ k: 'mural', cols: [{ dx: -50, dy: -2, r: 14 }, { dx: 0, dy: -4, r: 16 }, { dx: 50, dy: -2, r: 14 }] }, CACA.pos.x, CACA.pos.y);
+  peca({ k: 'rasgo', cols: [{ dx: -68, dy: -2, r: 22 }, { dx: 68, dy: -2, r: 22 }, { dx: 0, dy: -10, r: 30 }] }, FENDA.pos.x, FENDA.pos.y); peca({ k: 'bau', cols: [{ dx: -20, dy: -4, r: 22 }, { dx: 20, dy: -4, r: 22 }] }, BAU.pos.x, BAU.pos.y); peca({ k: 'estante', cols: [{ dx: -42, dy: -4, r: 18 }, { dx: 0, dy: -4, r: 18 }, { dx: 42, dy: -4, r: 18 }] }, ESTANTE.pos.x, ESTANTE.pos.y); peca({ k: 'mural', cols: [{ dx: -50, dy: -2, r: 14 }, { dx: 0, dy: -4, r: 16 }, { dx: 50, dy: -2, r: 14 }] }, CACA.pos.x, CACA.pos.y);
   for (const f of FAVORES) peca({ k: 'presente', oq: f.k }, f.x, f.y);
-  const reservado = (x, y, m) => [[FENDA.pos, 130], [BAU.pos, 80], [CACA.pos, 110], ...FAVORES.map(f => [f, 72])].some(([q, R]) => dist(x, y, X(q.x), Y(q.y)) < R + m * .3);
+  const reservado = (x, y, m) => [[FENDA.pos, 130], [BAU.pos, 80], [CACA.pos, 110], [ESTANTE.pos, 100], ...FAVORES.map(f => [f, 72])].some(([q, R]) => dist(x, y, X(q.x), Y(q.y)) < R + m * .3);
   // nada é plantado em cima das ruas
   const naRua = (x, y, m) => (Math.abs(x) < 110 + m && y > SANT.y + SANT.ry - 20) || Math.abs(Math.hypot((x - PRACA.x) / RUA.rx, (y - PRACA.y) / RUA.ry) - 1) < (75 + m) / 500 || Math.hypot(x - PRACA.x, (y - PRACA.y) / .82) < 300 + m || Math.hypot((x - SANT.x) / SANT.rx, (y - SANT.y) / SANT.ry) < 1.12 + m / 400;
   il.blocked = (x, y, m) => naRua(x - il.cx, y - il.cy, m * .5) || noLago(x - il.cx, y - il.cy, 60 + m * .3) || noPomar(x - il.cx, y - il.cy, 50) || noCampo(x - il.cx, y - il.cy, 20) || B.fez.some(d => Math.abs(d.x - x) < 150 + m * .3 && y > d.y - 260 && y < d.y + 200) || dist(x, y, B.runeira.x, B.runeira.y) < 130 || dist(x, y, X(PATIO.x), Y(PATIO.y)) < PATIO.r + 40 || reservado(x, y, m);
@@ -164,6 +166,7 @@ function objeto(c, d, Tm, B) {
   else if (d.k === 'rasgo') desenharRasgo(c, d.x, d.y, T.n >= FENDA.abre, Tm, (salvo().fendas || {}).melhor);
   else if (d.k === 'bau') desenharBau(c, d.x, d.y, B.bauAberto || 0);
   else if (d.k === 'mural') desenharMural(c, d.x, d.y, T.n >= 1 && window.ADV.A.cacadas.novas());
+  else if (d.k === 'estante') estanteBase(c, d.x, d.y);
   else if (d.k === 'presente') { if (window.ADV.A.cidade.favores.tem(d.oq)) desenharPresente(c, d, Tm); }
   else if (d.k === 'bandeira') { if (T.trono) bandeira(c, d.x, d.y, ['#69409c', '#d9412b', '#2f7f86'][d.i % 3], Tm, d.dir); }
   else objetoComum(c, d, Tm);
@@ -230,6 +233,7 @@ export function criarCidade(A, SAVE, { gravar, anunciar, sair, soltarTeclas, via
     { ...noSantuario(0, -700), r: 105, alto: 172, dica: () => B.tem.trono ? 'E · Trono do Rei da Magia' : 'Trono quebrado · vença o seu reflexo', faz: () => { if (!B.tem.trono) { aviso('O trono espera por quem vencer o próprio reflexo'); return; } Q.rei.usar(X(noSantuario(0, -700).x), Y(noSantuario(0, -700).y)); } },
     { x: FENDA.pos.x, y: FENDA.pos.y, r: 115, alto: 150, dica: () => Q.fendas.tem() ? 'E · Fendas sem fim' : 'Rasgo fechado · ' + FENDA.dica, faz: () => { if (Q.fendas.tem()) { Q.fendas.abrir(); E.sfx('rupture', 0); } else aviso('O rasgo se abre quando três chefes caírem'); } },
     { x: BAU.pos.x, y: BAU.pos.y, r: 84, alto: 70, dica: () => 'E · Baú', faz: () => Q.bau.abrir() },
+    { x: ESTANTE.pos.x, y: ESTANTE.pos.y, r: 92, alto: 150, dica: () => 'E · Bestiário', faz: () => { A.best.abrir(); soltarTeclas(); } },
     { x: CACA.pos.x, y: CACA.pos.y, r: 100, alto: 128, dica: () => B.tem.n ? 'E · Mural de caçadas' : 'Mural vazio · vença 1 chefe', faz: () => { if (B.tem.n) Q.cacadas.abrir(); else aviso('As caçadas começam quando o primeiro chefe cair'); } },
     { ...naOficina(-560, -60), r: 120, alto: 80, se: () => !B.tem.forja, dica: () => 'Oficina em ruínas · vença 2 chefes', faz: () => aviso('O ferreiro volta quando dois chefes caírem') },
     { ...noEstabulo(580, -60), r: 130, alto: 80, dica: () => B.tem.estabulo ? 'E · Entrar no estábulo' : 'Estábulo vazio · purifique um Desperto', faz: () => { if (B.tem.estabulo) A.baias.entrar(); else aviso('O estábulo abre com a sua primeira montaria'); } },

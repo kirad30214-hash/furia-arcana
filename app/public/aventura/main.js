@@ -1,5 +1,6 @@
 // Fúria Arcana — Aventura: entrada do modo, laço do jogo, interação, morte e salvamento.
 import { E, TAU, rng, clamp, lerp, dist } from './motor.js';
+import { criarBestiario } from './bestiario.js'; // 9.30
 import { REGIOES, nomeDe, chefeDe, regiaoPorId } from './regioes.js';
 import { criarMundo } from './mundo.js';
 import { criarInimigos, hpPorNivel } from './inimigos.js';
@@ -228,6 +229,7 @@ function montar() {
   A.coop = hud.coop = criarCoop(A, SAVE, { versao: window.FA_VERSAO, entrarNaLuta, morrer, mudou: () => AMIGOS && AMIGOS.mudou(),
     ir(x, y) { A.trav.largar(); A.mont.descer(); A.mag.cancelar(); const p = { x: x + 46, y: y + 30 }; M.empurrar(p, J.r); if (!M.walk(p.x, p.y, J.r)) { p.x = x; p.y = y; } J.x = p.x; J.y = p.y; J.vx = J.vy = 0; J.inv = 2; E.cam.x = J.x; E.cam.y = J.y; for (let i = 0; i < 30; i++) { const a = i / 30 * TAU; E.spark(J.x, J.y, Math.cos(a) * 180, Math.sin(a) * 150, .6, 3, '#8ff0e0', .9); } E.sfx('blink', 0); } });
   A.cidade = criarCidade(A, SAVE, { gravar, anunciar, sair, soltarTeclas, viajar });
+  A.best = criarBestiario(A, SAVE, gravar); // 9.30: o Bestiário (L)
   A.baias = criarBaias(A, SAVE, { soltarTeclas }); // 9.26: o estábulo por dentro
   A.guia = criarGuia(A, SAVE, gravar, soltarTeclas, () => pausado);
   document.getElementById('apGuia').onclick = () => A.guia.abrir();
@@ -254,7 +256,7 @@ function montar() {
       return;
     }
     matouBase(e); A.ess.aoMatar(e); A.equip.aoMatar(e); if (A.abertura.aoMatar(e)) A.equip.soltar(e.x, e.y, criarItem({ nv: e.nv, rar: 1, elementos: SAVE.grim.elementos }));
-    const g = SAVE.grim; A.efeitosDoAbate(e); { const id = e.il && e.il.reg.id, R = SAVE.abatesReg || (SAVE.abatesReg = {}); if (id) R[id] = (R[id] || 0) + 1; } A.cacadas.aoMatar(e); A.jornadas.aoMatar(e); A.licoes.aoMatar(e); A.cidade.favores.conferir();
+    const g = SAVE.grim; A.efeitosDoAbate(e); { const id = e.il && e.il.reg.id, R = SAVE.abatesReg || (SAVE.abatesReg = {}); if (id) R[id] = (R[id] || 0) + 1; } A.cacadas.aoMatar(e); A.best.aoMatar(e); A.jornadas.aoMatar(e); A.licoes.aoMatar(e); A.cidade.favores.conferir();
     if (e.tipo === 'ventania' && !g.elementos.includes('vento')) { g.elementos.push('vento'); anunciar('Elemento aprendido: Vento', 'o Arquidiabrete Ventania se desfez num redemoinho. G para usar no Círculo.', ELEMENTOS.vento.cor); gravar(); }
     if (e.tipo === 'britador' && !g.elementos.includes('terra')) { g.elementos.push('terra'); anunciar('Elemento aprendido: Terra', 'o núcleo do Golem Britador ainda pulsa. G para usar no Círculo.', ELEMENTOS.terra.cor); gravar(); }
     if (e.tipo === 'fervura' && !g.elementos.includes('agua')) { g.elementos.push('agua'); anunciar('Elemento aprendido: Água', 'a Fonte Cativa está livre e agradece. G para usar no Círculo.', ELEMENTOS.agua.cor); gravar(); }
@@ -466,7 +468,7 @@ function atualizar(dt) {
   if (!SAVE.dicaArma && SAVE.tempo > 40) { SAVE.dicaArma = 1; A.hud.aviso('1 · guardar e pegar a varinha', '#ffd970'); const g = SAVE.grim.espacos || {}; if (g.k1) A.hud.aviso('A magia da tecla 1 agora é no botão direito do mouse', '#ffd970'); if (g.k2) A.hud.aviso('A magia da tecla 2 agora é na tecla H', '#ffd970'); }
   if (!SAVE.dicaAneis && J.nv >= 2 && SAVE.tempo > 30) { SAVE.dicaAneis = 1; A.hud.aviso('Segure Q, E ou R: o círculo se abre e a magia sai mais forte', '#ffd970'); }
   A.hud.chefe = A.inim.lista.find(e => e.def.mini && !e.dead && e.aggro && dist(e.x, e.y, J.x, J.y) < 950) || null;
-  A.inim.update(dt, J, A.M, A.view); A.final.update(dt); A.sinais.update(dt); if (!A.memoria.on) A.ecos.update(dt); A.jornadas.update(dt); A.memoria.update(dt); A.pura.update(dt); A.cidade.update(dt); A.forja.update(dt); A.abertura.update(dt); A.tut.update(dt); A.hud.tutAberto = !!A.tut.cartao; A.guia.update(dt); if (A.cena.atual) return;
+  A.inim.update(dt, J, A.M, A.view); A.final.update(dt); A.sinais.update(dt); if (!A.memoria.on) A.ecos.update(dt); A.jornadas.update(dt); A.best.update(dt); A.memoria.update(dt); A.pura.update(dt); A.cidade.update(dt); A.forja.update(dt); A.abertura.update(dt); A.tut.update(dt); A.hud.tutAberto = !!A.tut.cartao; A.guia.update(dt); if (A.cena.atual) return;
   for (const il of A.M.ilhas) if (il.bio && A.view && il.reg === A.reg) il.bio.fn.atualizar(il.bio, dt, A.view, il);
   A.baias.update(dt); A.arena.update(dt); // 9.17: a luta vai para a ilha-arena e volta no fim
   // arena: o jogador fica preso até a luta acabar; o altar recarrega
@@ -521,7 +523,7 @@ function pausar(on) {
 function sair() {
   A?.guia?.fechar();
   if (A) { A.cidade.espelho.fim('saiu', true); A.fendas.fim('saiu', true); }
-  gravar(); pausado = false; if (A) { A.mag.cancelar(); A.cata.largar(); A.hud.esconder(); A.prog.fechar(); A.circ.fechar(); A.circ.loja.fechar(); A.viagem.fechar(); A.forja.fechar(); A.cidade.fechar(); }
+  gravar(); pausado = false; if (A) { A.mag.cancelar(); A.cata.largar(); A.hud.esconder(); A.prog.fechar(); A.circ.fechar(); A.circ.loja.fechar(); A.viagem.fechar(); A.forja.fechar(); A.best?.fechar(); A.cidade.fechar(); }
   if (A) A.nova = null; E.state = 'menu'; E.cleanRun(); E.cv.classList.remove('play'); E.show('menu'); E.refreshMenu(); rotulo();
 }
 
@@ -540,12 +542,13 @@ addEventListener('keydown', ev => {
   if (A.circ.aberto) { if (ev.repeat) return; if (k === 'escape' || k === 'g') A.circ.fechar(); return; }
   if (A.viagem.aberto) { A.viagem.tecla(k); return; }
   if (A.forja.aberto) { if (!ev.repeat && (k === 'escape' || k === 'e')) A.forja.fechar(); return; }
+  if (A.best.aberto) { if (!ev.repeat && (k === 'escape' || k === 'l')) A.best.fechar(); return; }
   if (A.cidade.aberto) { if (!ev.repeat && (k === 'escape' || k === 'e')) A.cidade.fechar(); return; }
   if (A.circ.loja.aberto) { if (!ev.repeat && (k === 'escape' || k === 'e')) A.circ.loja.fechar(); return; }
   if (A.cena.atual && !pausado) { if (!ev.repeat) { if (k === ' ' || k === 'enter') A.cena.avancar(); else if (k === 'escape') A.cena.pular(); else if (k === 'p') pausar(true); } return; }
   if (A.nova && !pausado) { if (A.nova.t > .8 && A.nova.t < 2.5 && (k === 'escape' || k === ' ' || k === 'enter')) A.nova.t = 2.5; return; }
   if (k === 'tab') { if (!pausado) { A.mapa.aberto = true; A.guia.marcar('mapa'); } return; }
-  if (ev.repeat && 'citgp'.includes(k)) return; // segurar a tecla não abre de novo o que acabou de fechar
+  if (ev.repeat && 'citgpl'.includes(k)) return; // segurar a tecla não abre de novo o que acabou de fechar
   if (k === 'c' && !pausado) { A.prog.abrir('attr'); soltarTeclas(); return; }
   if (k === 'i' && !pausado) { A.prog.abrir('equip'); soltarTeclas(); return; }
   if (k === 't' && !pausado && A.cidade.espelho.on) { A.cidade.espelho.fim('saiu'); return; }
@@ -553,6 +556,7 @@ addEventListener('keydown', ev => {
   if (k === 't' && !pausado && A.fendas.on) { A.fendas.fim('saiu'); return; }
   if (k === 't' && !pausado) { const s = santuarioPerto(); if (!A.luta && !A.trav.on && s && s.ativo && A.J.morto <= 0 && A.viagem.pode()) { A.viagem.abrir(s); soltarTeclas(); } return; }
   if (k === 'k' && !pausado) { A.maes.abrir(); return; }
+  if (k === 'l' && !pausado) { A.best.abrir(); soltarTeclas(); return; }
   if (k === 'g' && !pausado) { A.circ.abrir(); A.guia.marcar('circulo'); soltarTeclas(); return; }
   if (k === 'escape' || k === 'p') { if (!ev.repeat) pausar(!pausado); return; }
   if (pausado || ev.repeat) return;
@@ -572,7 +576,7 @@ E.cv.addEventListener('mousedown', ev => { if (ev.button !== 2 || E.state !== 'a
 addEventListener('mouseup', ev => { if (ev.button === 2) E.keys.mdir = false; });
 addEventListener('keyup', ev => { if (A && ev.key === 'Tab') A.mapa.aberto = false; if (A && A.mont && ev.key.toLowerCase() === 'e') A.mont.seg = A.coop.seg = false; });
 addEventListener('blur', () => { if (A) A.mapa.aberto = false; if (E.state === 'adv' && A && !pausado && !painel()) pausar(true); });
-function painel() { return A && (A.guia?.aberto || A.prog.aberto || A.circ.aberto || A.maes?.aberto || A.circ.loja.aberto || A.viagem.aberto || A.forja.aberto || A.cidade.aberto || AMIGOS.aberto); }
+function painel() { return A && (A.guia?.aberto || A.prog.aberto || A.circ.aberto || A.maes?.aberto || A.circ.loja.aberto || A.viagem.aberto || A.forja.aberto || A.best?.aberto || A.cidade.aberto || AMIGOS.aberto); }
 function soltarTeclas() { for (const q in E.keys) E.keys[q] = false; E.mouse.down = false; if (A) { A.mag.cancelar(); if (A.mont) A.mont.seg = false; if (A.coop) A.coop.seg = false; } }
 
 function rotulo() {

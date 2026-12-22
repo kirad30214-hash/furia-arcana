@@ -22,6 +22,12 @@ Escrito em 20/12/2026. Situações: **Feito** (já está no jogo), **Proposta** 
 ## Depois do plano (pedidos de 21/12/2026)
 Você aprovou os quatro pendentes: reações dos elementos novos e elementos mais cedo (9.23), arena em todas as lutas (9.24), acabamento (9.25).
 
+## 1q. Feito na 9.30.0 (Bestiário da Aventura)
+| Pedido | O que mudou |
+|---|---|
+| Um bestiário na Aventura, como o Grimório do modo infinito, com a arte do jogo | Tecla **L** (o B já é o Cataclisma) e uma estante na praça da Cidade Arcana, à direita da fonte. Quatro abas: **Criaturas** (as 10 ilhas, cada uma com os seus bichos, o mini-chefe e o chefe), **Montarias**, **Relíquias únicas** e **Magias secretas**. Os desenhos são os do próprio jogo e se mexem; o que você ainda não viu aparece como silhueta, com uma dica de onde achar. Cada ficha diz como o bicho luta, vida, dano e rapidez em marcas, e quantos você já derrotou. Saves antigos: quem já lutou numa ilha vê os bichos dela, e os chefes vencidos contam. Código em `bestiario.js`; a estante em `obj-praca.js`. |
+| Santuário do menu | Em andamento: estrelas acesas por feitos e uma cena em gravura. |
+
 ## 1p. Feito na 9.29.2 (Correções)
 | Problema | O que mudou |
 |---|---|

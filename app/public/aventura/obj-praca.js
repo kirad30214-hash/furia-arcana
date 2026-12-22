@@ -63,3 +63,20 @@ export const bonecoBase = c => por(c, guarda('pboneco', () => sprite(94, 106, 47
   peca(g, 'M-14 -14 Q-21 -34 -13 -53 L13 -53 Q21 -34 14 -14 L9 -18 L4 -11 L0 -17 L-5 -11 L-9 -18 Z', PALHA, { ...o, s: 6, dentro: (q, T) => { corte(g, [[-13, -20], [-15, -32], [-11, -46]], 2, T.s); corte(g, [[12, -20], [15, -32], [11, -46]], 2, T.e); } }); tubo(g, 'M-15 -20 Q0 -15 15 -20', 3.4, PAU, { t: 1.8 });
   peca(g, circ(0, -34, 10.6), OSSO, { ...o, t: 2, s: 2, hach: 0 }); g.fillStyle = '#c93a34'; g.beginPath(); g.arc(0, -34, 7.6, 0, TAU); g.fill(); g.fillStyle = OSSO; g.beginPath(); g.arc(0, -34, 4.6, 0, TAU); g.fill(); g.fillStyle = '#c93a34'; g.beginPath(); g.arc(0, -34, 2, 0, TAU); g.fill();
   peca(g, 'M-13 -62 Q-14 -78 0 -79 Q14 -78 13 -62 Q10 -52 0 -52 Q-10 -52 -13 -62 Z', '#e2c48c', { ...o, s: 4 }); tubo(g, 'M-8 -53 Q0 -50 8 -53', 3.6, PAU, { t: 1.8 }); for (const [a, h] of [[-5, 92], [0, 95], [5, 91]]) corte(g, [[a * .6, -77], [a, -85], [a * 1.6, -h]], 4, O); g.strokeStyle = O; g.lineWidth = 2.2; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 5 - 2.6, -69.6); g.lineTo(s * 5 + 2.6, -64.4); g.moveTo(s * 5 + 2.6, -69.6); g.lineTo(s * 5 - 2.6, -64.4); g.stroke(); } g.beginPath(); g.moveTo(-5, -59); g.lineTo(5, -59); for (const q of [-3, 0, 3]) { g.moveTo(q, -60.6); g.lineTo(q, -57.4); } g.lineWidth = 1.6; g.stroke(); })), 0, 0);
+
+/* 9.30: a estante do Bestiário. Duas colunas, três prateleiras de livros e o mesmo telhado roxo do mural */
+export function estanteBase(c, x, y) {
+  chao(c, x, y, 66, 11);
+  por(c, guarda('pestante', () => sprite(176, 178, 88, 170, g => {
+    for (const s of [-1, 1]) poste(g, s * 54, 3, -128, 12);
+    peca(g, 'M-60 -2 L-60 -124 L60 -124 L60 -2 Z', TABUA, { ...o, t: 3, s: 5 });
+    peca(g, 'M-50 -10 L-50 -116 L50 -116 L50 -10 Z', '#2a1a20', { ...o, t: 2, s: 0, h: 0 });
+    const LIVROS = ['#b5493f', '#3e6aa8', '#c9a24a', '#5f8f4a', '#8a4fb0', '#d9c9a4', '#7a3b2e'];
+    let k = 0; for (const base of [-82, -48, -14]) {
+      tubo(g, `M-52 ${base + 2} L52 ${base + 2}`, 6, '#5c3b26', { t: 2 });
+      for (let xx = -46; xx < 44;) { const w = 9 + (k * 7) % 6, h = 24 + (k * 5) % 9, cor = LIVROS[k % LIVROS.length], incl = k % 9 === 4 ? .22 : 0; k++;
+        g.save(); g.translate(xx + w / 2, base); g.rotate(incl); peca(g, `M${-w / 2} 0 L${-w / 2} ${-h} L${w / 2} ${-h} L${w / 2} 0 Z`, cor, { ...o, t: 2, s: 2.4, h: 1 }); g.fillStyle = '#eadfc8'; g.fillRect(-w / 2 + 2, -h + 5, w - 4, 2.4); g.restore(); xx += w + 1.5 + (incl ? 5 : 0); } }
+    peca(g, 'M-80 -118 Q-40 -136 0 -160 Q40 -136 80 -118 L72 -108 Q34 -126 0 -144 Q-34 -126 -72 -108 Z', '#69409c', { ...o, t: 3, s: 5, h: 2.4 });
+    peca(g, 'M-15 -150 L0 -142 L15 -150 L15 -132 L0 -124 L-15 -132 Z', OSSO, { ...o, t: 2.2, s: 2.4, h: 1 }); corte(g, [[0, -141], [0, -133], [0, -125]], 2.2, O);
+  })), x, y);
+}
